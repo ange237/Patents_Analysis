@@ -1,0 +1,74 @@
+{
+  "created_utc": "2026-12-19T09:37:06.979993+00:00",
+  "window": [
+    2012,
+    2019
+  ],
+  "firms_screened": [
+    "STATE GRID (CN)",
+    "TOYOTA MOTOR",
+    "VOLKSWAGEN GROUP",
+    "HYUNDAI MOTOR",
+    "AULTON",
+    "HONDA MOTOR",
+    "MERCEDES-BENZ GROUP",
+    "FORD MOTOR",
+    "GEELY",
+    "CHINA SOUTHERN POWER GRID",
+    "HUAWEI",
+    "CATL"
+  ],
+  "firms_scored": [
+    "STATE GRID (CN)",
+    "TOYOTA MOTOR",
+    "VOLKSWAGEN GROUP",
+    "HYUNDAI MOTOR",
+    "AULTON",
+    "HONDA MOTOR",
+    "MERCEDES-BENZ GROUP",
+    "FORD MOTOR",
+    "GEELY",
+    "CHINA SOUTHERN POWER GRID",
+    "HUAWEI",
+    "CATL"
+  ],
+  "not_scored_too_few_families": [],
+  "client": "TOYOTA MOTOR",
+  "method": "rrf",
+  "rrf_c": 12,
+  "weights": {
+    "influence": 0.3,
+    "globalization": 0.3,
+    "volume": 0.2,
+    "success": 0.2
+  },
+  "citation_window": 3,
+  "last_citation_year": 2023,
+  "success": "success_rel",
+  "success_rule": "DE application ignored when the family has an EP application",
+  "min_families": 10,
+  "small_portfolio_k": 10.0,
+  "shared_portfolios": {},
+  "cpc_subclass_year_check": true,
+  "influence_cohort": "year_and_office",
+  "folded_firms": {
+    "KIA": "HYUNDAI MOTOR"
+  },
+  "reference_pool_companies": 266,
+  "families_in_window": 24569,
+  "extract": {
+    "created_utc": "2026-12-19T09:32:13.669178+00:00",
+    "environment": "PROD",
+    "rows": {
+      "families": 54274,
+      "members": 114716,
+      "citations": 487792,
+      "cpc": 194668
+    }
+  },
+  "config_sha256": "f5e8ec63b067389d36e0417e15c3b3caab1e0240c83ab86823dd8f852d1d4183",
+  "always_top5_across_weightings": [
+    "TOYOTA MOTOR",
+    "HYUNDAI MOTOR"
+  ]
+}

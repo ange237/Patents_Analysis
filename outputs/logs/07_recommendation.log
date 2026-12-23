@@ -1,0 +1,51 @@
+/home/jovyan/IM-26_PW_Group_09_code/src/07_recommendation.py:95: DtypeWarning: Columns (23,33) have mixed types. Specify dtype option on import or set low_memory=False.
+  return pd.read_csv(path, **kw)
+
+=== 1. Toyota's technologies, AS-IS (11 technology areas) ===
+                                          client_families_recent  position  specialisation  appropriability  relative_growth                stance          role
+area                                                                                                                                                            
+Charging stations and DC fast charging                       284      0.02            0.86             3.03             0.98      non-core generic  thin, slower
+Plugs, connectors and cables                                 260      0.02            0.90             2.99             0.97  non-core specialised  thin, slower
+Smart charging and grid control                              478      0.05            1.94             2.89             1.37                  core      strength
+Vehicle identification, data and payment                     396      0.07            2.38             2.68             1.11                  core      strength
+Battery swapping                                              67      0.02            0.56             2.50             2.38  non-core specialised  gap to close
+On-board chargers and converters                             146      0.04            1.51             3.15             0.87                  core      strength
+Wireless (inductive) charging                                167      0.05            1.77             2.90             0.59                  core      strength
+Station storage and renewables                               101      0.03            1.25             2.94             1.07                  core      strength
+Automatic connection and positioning                          82      0.03            1.25             2.81             0.91                  core      strength
+Charging methods (general)                                    81      0.04            1.51             3.06             0.58                  core      strength
+Vehicle-to-grid                                              157      0.11            3.88             2.83             1.22                  core      strength
+
+=== 2. Which firm fills the gap: Battery swapping ===
+                           newest_families_with_area  gap_families    fit  gap_quality  gap_contribution  share_of_gap  eligible  choice_rank         group  buyable  stability  present_score  future_score
+firm                                                                                                                                                                                                        
+AULTON                                           329           317  0.964       85.882           272.245         0.128      True          1.0    Challenger     True      0.882         76.607        87.165
+CATL                                             171            87  0.509       96.007            83.526         0.035      True          2.0     Visionary    False      0.431         71.804       108.259
+GEELY                                            186            43  0.231       96.536            41.511         0.017     False          NaN  Niche player    False      0.667         65.740        99.182
+HONDA MOTOR                                      177            41  0.232       87.569            35.903         0.017     False          NaN    Challenger    False      0.706         74.478        94.182
+STATE GRID (CN)                                  405            32  0.079      110.569            35.382         0.013     False          NaN     Visionary    False      0.941         66.746       106.070
+HYUNDAI MOTOR                                    289            23  0.080      108.810            25.026         0.009     False          NaN        Leader    False      1.000         84.650       118.040
+VOLKSWAGEN GROUP                                 261            12  0.046       74.630             8.956         0.005     False          NaN    Challenger    False      0.706         75.193        87.025
+CHINA SOUTHERN POWER GRID                        105             6  0.057      101.667             6.100         0.002     False          NaN     Visionary    False      1.000         59.727       105.637
+
+=== 3. Competences of the profiled firms: AULTON, CATL ===
+               core_area  rank_in_core_area   value  rarity imitability  organization                                                                            vrio_verdict            deal_form
+firm                                                                                                                                                                                              
+AULTON  Battery swapping                  1  partly     yes      partly        partly  competitive advantage, not proven sustained (partly: value, imitability, organization)  alliance (contract)
+CATL    Battery swapping                  5  partly  partly          no  not assessed                                                                     temporary advantage        joint venture
+
+=== 4. Recommendation ===
+Toyota should ally with (and take a minority stake in) Aulton, a Challenger that brings battery swapping technology (317 new families in 2021-2022, the largest holder of the area since 2018).
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/client_technology_map.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/candidate_fit.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/choice_sensitivity.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/target_profiles.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/01_client_map_as_is_to_be.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/02_candidate_fit.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/03_competences.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/04_overlap.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/05_deal_form.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/06_quadrant_recommendation.png
+text saved:   /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/recommendation.md
+
+Step 6 done. Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step6

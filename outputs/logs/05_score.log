@@ -1,0 +1,247 @@
+
+=== 1. Signals of every family at its first publication ===
+
+=== 2. Backtest: choose on (2013, 2015) test on (2016, 2020) ===
+  validation: learn on 2008-2012, compare on 2013-2015
+  training Logistic regression on 6,271 families (2008-2012, base) ...
+  training SVM on 6,271 families (2008-2012, base) ...
+  training Random forest on 6,271 families (2008-2012, base) ...
+  training Boosted trees on 6,271 families (2008-2012, base) ...
+  training Logistic regression on 6,271 families (2008-2012, with applicant signals) ...
+  training SVM on 6,271 families (2008-2012, with applicant signals) ...
+  training Random forest on 6,271 families (2008-2012, with applicant signals) ...
+  training Boosted trees on 6,271 families (2008-2012, with applicant signals) ...
+  signals chosen on validation: base (14 signals)
+  test: learn on 2008-2015, measure on 2016-2020 (nothing is chosen here)
+  training Logistic regression on 10,540 families (2008-2015) ...
+  training SVM on 10,540 families (2008-2015) ...
+  training Random forest on 10,540 families (2008-2015) ...
+  training Boosted trees on 10,540 families (2008-2015) ...
+  check: Boosted trees trained on 2008-2012 only ...
+
+=== 3. Retrain on 2008 - 2020 and score (2021, 2022) ===
+
+=== 4. From families to firms ===
+Firm-level checks on 28 firms: the 12 scored (client included) and 16 more from the Step 2 lists cut at 15 (config validation_pool_top_n).
+
+=== 5. Firm-level check of the ways of adding up (test years; diagnostic, nothing is chosen) ===
+  firm-level check of 'mean' on all 28 firms: Spearman 0.07; on 2000 random sets of 12 of them: -0.40 to 0.45 (5th-95th percentile): a check on as few firms as we score would be mostly noise
+
+=== 6. Toyota's gap (the Step 6 rule: technology areas where Toyota is thin and that grow faster than the sector) ===
+  gap areas: Battery swapping
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/future_score.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/backtest_metrics.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/validation_metrics.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/signal_set_choice.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/validation_metrics_with_applicant_signals.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/metrics_by_first_office.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/signal_weights.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/model_signal_importance.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/family_groups.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/winners_by_year.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/winners_by_comparison_group.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/drift_check.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/aggregations_newest.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/aggregation_choice.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/firm_backtest.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/firm_backtest_correlations.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/firm_check_subsets.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/client_gaps.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/client_specialisation.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/new_pairs_caught_on.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/newest_families_of_the_firms.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/01_groups_and_winners.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/02_backtest_precision_recall.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/03_signal_weights.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/04_future_score.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/05_quadrant_preview.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/06_toyota_gaps.png
+
+=== FAMILY GROUPS ===
+         first  last  families  outcome_known  winners_pct
+role                                                      
+history   2000  2007      1030            1.0        17.09
+train     2008  2015     10540            1.0        17.16
+test      2016  2020     25979            1.0        17.49
+newest    2021  2022     16725            0.0          NaN
+
+Winners by priority year (above the 80th percentile of citations within 3 years, compared with families of the same priority year and first patent office):
+               families  winners_pct
+priority_year                       
+2008                510        18.63
+2009                990        17.27
+2010               1379        17.11
+2011               1861        17.52
+2012               1531        16.00
+2013               1473        17.45
+2014               1353        17.37
+2015               1443        16.91
+2016               3209        17.42
+2017               5273        18.41
+2018               4425        16.66
+2019               5862        16.19
+2020               7210        18.40
+2021               8184          NaN
+2022               8541          NaN
+
+Average signals by group (are the newest families different from the past?):
+role                      train  test  newest
+n_inventors                2.61  2.98    3.50
+n_applicants               1.88  1.16    1.17
+academic                   0.07  0.10    0.08
+family_size_pub            1.31  1.25    1.24
+pct_pub                    0.38  0.14    0.14
+backward_pat               1.52  0.65    0.63
+backward_npl               0.04  0.02    0.02
+originality                0.72  0.75    0.77
+new_pair                   0.19  0.13    0.11
+new_pair_far               0.15  0.10    0.08
+n_groups                   3.82  3.14    3.11
+n_subclasses               2.38  2.26    2.23
+hot_subfield               0.48  0.53    0.57
+young_subfield             0.01  0.00    0.00
+applicant_track_record     0.50  0.50    0.51
+applicant_momentum         0.97  0.52    0.59
+applicant_prior_families   2.42  1.99    2.35
+
+=== VALIDATION on 2013-2015 (methods learned on 2008-2012): the choice is made here ===
+Signal sets compared (the applicant signals are kept only if they raise the best validation average precision by at least 0.005):
+                        signals best_method_on_validation  validation_average_precision  validation_roc_auc   used
+signal_set                                                                                                        
+base                         14             Boosted trees                         0.287               0.646   True
+with applicant signals       17             Boosted trees                         0.290               0.653  False
+Signals used: base (14 signals)
+
+                                                   kind  average_precision  roc_auc  precision_at_426  recall_at_426   lift
+Boosted trees                                     model              0.287    0.646             0.359          0.208  1.667
+Logistic regression                               model              0.272    0.632             0.326          0.189  1.579
+Recipe (weights learned on the earlier years)    recipe              0.268    0.619             0.317          0.183  1.555
+SVM                                               model              0.258    0.628             0.305          0.177  1.495
+Random forest                                     model              0.253    0.634             0.310          0.179  1.469
+Baseline: countries at first publication       baseline              0.229    0.561             0.277          0.160  1.326
+Baseline: applicant's past citation rank       baseline              0.218    0.571             0.244          0.141  1.266
+Baseline: winner rate of the first office      baseline              0.187    0.529             0.183          0.106  1.083
+Baseline: originality alone                    baseline              0.181    0.514             0.176          0.102  1.050
+Random ranking                                   random              0.172    0.500             0.172          0.100  1.000
+
+Best model on validation: Boosted trees.  Used for the future score: the boosted trees
+
+=== TEST on 2016-2020 (25,979 families, 17.5% winners; methods learned on 2008-2015) ===
+                                                                                            kind  average_precision  roc_auc  precision_at_2597  recall_at_2597   lift
+Logistic regression                                                                        model              0.252    0.605              0.295           0.168  1.439
+Boosted trees                                                                              model              0.251    0.617              0.297           0.170  1.434
+Check: boosted trees trained only on 2008-2012 (labels complete before the test years)     check              0.244    0.592              0.298           0.170  1.395
+SVM                                                                                        model              0.240    0.606              0.279           0.159  1.373
+Random forest                                                                              model              0.238    0.592              0.302           0.173  1.362
+Recipe (weights learned on the earlier years)                                             recipe              0.233    0.591              0.267           0.153  1.332
+Baseline: countries at first publication                                                baseline              0.219    0.538              0.267           0.153  1.254
+Baseline: applicant's past citation rank                                                baseline              0.218    0.564              0.252           0.144  1.249
+Baseline: originality alone                                                             baseline              0.182    0.506              0.209           0.120  1.039
+Random ranking                                                                            random              0.175    0.500              0.175           0.100  1.000
+Baseline: winner rate of the first office                                               baseline              0.175    0.506              0.181           0.104  1.000
+
+Inside each first patent office (test years; AUC 0.5 = no better than chance):
+              families  winners_pct  roc_auc  average_precision   lift  baseline_countries_roc_auc  baseline_countries_average_precision  beats_baseline
+first_office                                                                                                                                            
+CN               14521       17.953    0.614              0.248  1.380                       0.494                                 0.181            True
+DE                2811       15.048    0.719              0.309  2.055                       0.648                                 0.326           False
+KR                2777       16.889    0.716              0.345  2.045                       0.661                                 0.327            True
+US                2042       18.707    0.532              0.216  1.153                       0.475                                 0.177            True
+JP                1441       18.112    0.624              0.262  1.447                       0.622                                 0.266           False
+other             1075       17.209    0.692              0.325  1.887                       0.615                                 0.296            True
+EP                1056       16.288    0.669              0.323  1.980                       0.538                                 0.199            True
+WO                 256       17.188    0.594              0.216  1.257                       0.535                                 0.263           False
+
+Recipe weights (logistic regression on all labelled years, mean |SHAP|; negative signals get 0):
+                 coefficient  mean_abs_shap direction  recipe_weight
+n_inventors            0.227          0.159    raises          0.209
+family_size_pub        0.244          0.151    raises          0.199
+n_subclasses           0.187          0.139    raises          0.183
+pct_pub                0.133          0.108    raises          0.142
+n_groups               0.093          0.069    raises          0.090
+new_pair              -0.093          0.067    lowers          0.000
+originality           -0.083          0.060    lowers          0.000
+academic               0.091          0.051    raises          0.067
+backward_pat           0.067          0.042    raises          0.055
+n_applicants           0.071          0.040    raises          0.053
+hot_subfield          -0.028          0.025    lowers          0.000
+backward_npl           0.007          0.001    raises          0.001
+new_pair_far          -0.002          0.001    lowers          0.000
+young_subfield        -0.014          0.001    lowers          0.000
+
+What the boosted trees relies on (drop in average precision without each signal):
+         signal                        plain_name  drop_in_average_precision
+family_size_pub    countries at first publication                     0.0246
+    n_inventors             inventors in the team                     0.0176
+   n_subclasses technologies covered (subclasses)                     0.0132
+   n_applicants                     co-applicants                     0.0064
+       n_groups     technologies covered (groups)                     0.0048
+        pct_pub        international (PCT) filing                     0.0036
+   hot_subfield         in fast-growing subfields                     0.0030
+    originality    originality (varied prior art)                     0.0017
+
+=== HOW TO ADD UP EACH FIRM'S FAMILIES (check on 2016-2020, firms with >= 5 families) ===
+Spearman correlation with the share of the firm's families that REALLY became winners (1 = same order):
+                                             model  recipe
+number of families (baseline)                -0.26   -0.26
+mean                                          0.07   -0.16
+sum                                          -0.27   -0.30
+top_decile                                   -0.20   -0.18
+max                                          -0.08   -0.03
+top3                                         -0.14   -0.12
+average countries at publication (baseline)  -0.10   -0.10
+
+Size-free = |Spearman with the number of families| <= 0.5; 'used' was declared in the config before this check:
+            spearman_with_number_of_families  spearman_with_real_success  size_free   used
+mean                                    0.17                        0.07       True   True
+top_decile                              0.17                       -0.20       True  False
+top3                                    0.58                       -0.14      False  False
+max                                     0.47                       -0.08       True  False
+Used: mean = average of all its new families
+
+=== FUTURE SCORE · newest filings 2021-2022 · mean ===
+                     future_rank                role  newest_families  future_score  future_score_p05  future_score_p95  future_score_model  future_score_recipe  present_score  rank_if_mean  rank_if_top_decile  rank_if_top3  rank_if_max
+Hyundai Motor Group            1           candidate              296         118.0             116.1             119.8               118.0                104.3           84.6             1                   1             3            3
+Toyota Motor                   2  client (benchmark)              526         109.6             108.1             111.0               109.6                103.4           84.9             2                   3             2            2
+Ford Motor                     3           candidate              150         108.4             106.6             110.2               108.4                102.6           72.5             3                   4             6            7
+CATL                           4           candidate              171         108.3             104.6             111.5               108.3                158.9           71.8             4                   2             1            1
+State Grid (CN)                5           candidate              672         106.1             105.1             107.0               106.1                117.8           66.7             5                   5             8            9
+China Southern Grid            6           candidate              149         105.6             103.8             107.6               105.6                115.2           59.7             6                   6            10           11
+Geely                          7           candidate              190          99.2              97.6             100.7                99.2                 87.6           65.7             7                  10            12           12
+Huawei                         8           candidate              146          96.2              93.9              98.4                96.2                 91.2           83.0             8                   8             7            6
+Honda Motor                    9           candidate              179          94.2              91.9              96.4                94.2                102.5           74.5             9                   7             5            5
+Aulton                        10           candidate              329          87.2              86.0              88.3                87.2                 74.9           76.6            10                  12             9           10
+Volkswagen Group              11           candidate              263          87.0              85.0              89.1                87.0                 74.1           75.2            11                   9             4            4
+Mercedes-Benz Group           12           candidate              136          80.2              77.6              82.9                80.2                 67.4           59.3            12                  11            11            8
+* fewer than 3 newest families
+
+=== TOYOTA'S GAPS: what each firm's newest families bring ===
+                           newest_families_with_area  gap_families  share_in_client_gap  gap_quality  gap_contribution  share_of_gap         gap_areas  overlap_with_client
+firm                                                                                                                                                                       
+AULTON                                         329.0         317.0                 0.96        85.88            272.25          0.13  Battery swapping                 0.11
+CATL                                           171.0          87.0                 0.51        96.01             83.53          0.04  Battery swapping                 0.45
+CHINA SOUTHERN POWER GRID                      105.0           6.0                 0.06       101.67              6.10          0.00  Battery swapping                 0.62
+FORD MOTOR                                     150.0           4.0                 0.03       101.10              4.04          0.00  Battery swapping                 0.93
+GEELY                                          186.0          43.0                 0.23        96.54             41.51          0.02  Battery swapping                 0.77
+HONDA MOTOR                                    177.0          41.0                 0.23        87.57             35.90          0.02  Battery swapping                 0.78
+HUAWEI                                         146.0           5.0                 0.03       101.09              5.05          0.00  Battery swapping                 0.77
+HYUNDAI MOTOR                                  289.0          23.0                 0.08       108.81             25.03          0.01  Battery swapping                 0.86
+MERCEDES-BENZ GROUP                            136.0           6.0                 0.04        83.60              5.02          0.00  Battery swapping                 0.80
+STATE GRID (CN)                                405.0          32.0                 0.08       110.57             35.38          0.01  Battery swapping                 0.64
+TOYOTA MOTOR                                     NaN           NaN                  NaN          NaN               NaN           NaN               NaN                  NaN
+VOLKSWAGEN GROUP                               261.0          12.0                 0.05        74.63              8.96          0.00  Battery swapping                 0.85
+
+New technology combinations since 2016 that others reused most:
+     a      b  first_year  across_sections  families_using_it  first_family                                     first_applicant
+ G06N3 G06Q50        2017            False                192      58958325                                  NANTONG UNIVERSITY
+B60L53  G06N3        2016             True                182      57758888                      HONG KONG PRODUCTIVITY COUNCIL
+ G06N3 G06Q10        2017            False                178      58958325                                  NANTONG UNIVERSITY
+A62C37 B60L53        2017             True                138      60183264 MINGSEN INTELLIGENT FIRE FIGHTING EQUIPMENT JIANGSU
+ A62C3 A62C37        2017            False                130      60183264 MINGSEN INTELLIGENT FIRE FIGHTING EQUIPMENT JIANGSU
+A62C31 B60L53        2017             True                103      58910366                                                 NIO
+ A62C3 A62C31        2017            False                 88      58910366                                                 NIO
+A62C31 A62C37        2017            False                 70      61653427                            CHENGDU HANDU TECHNOLOGY
+B62D25 E05F15        2016             True                 68      60419582                                    VOLKSWAGEN GROUP
+B60L53  G08B7        2016             True                 56      62065046                                        TOYOTA MOTOR
+
+Step 4 done. Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step4

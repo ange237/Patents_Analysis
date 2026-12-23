@@ -1,0 +1,8 @@
+{
+  "source_sha256": {
+    "config/sector.yaml": "86326fb5d6c803660fc3a46b0215ad68b91bd35f37a979987dae1ab8ba1123f3",
+    "src/patstat_queries.py": "85e2ae3bdc3acd1256c93eb2f039e697f6848275ad7a51b989865795dd88997f",
+    "src/settings.py": "2c30370875fb042edf497776bae000e8eeefd48636308abf6ae052cd07cc453d"
+  },
+  "raw_sha256": "e295ba85cf6be4962027afb63e6ec9d840cf4c420260facea0ca1c98b1ed11bf"
+}

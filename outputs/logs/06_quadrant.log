@@ -1,0 +1,29 @@
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step5/magic_quadrant.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step5/group_by_version.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step5/01_magic_quadrant.png
+
+=== MAGIC QUADRANT · lines at the medians of the candidates: future 99.2, present 72.5 ===
+                            group                       move  present_score  future_score  newest_families  stability  borderline  buyable  share_in_client_gap  overlap_with_client
+Toyota Motor               client                                     84.87        109.62              526        NaN       False    False                  NaN                  NaN
+Hyundai Motor Group        Leader                   alliance          84.65        118.04              296       1.00       False    False                 0.08                 0.86
+Huawei                 Challenger                   alliance          83.01         96.23              146       1.00       False    False                 0.03                 0.77
+Honda Motor            Challenger                   alliance          74.48         94.18              179       0.71        True    False                 0.23                 0.78
+Aulton                 Challenger                   alliance          76.61         87.17              329       0.88       False     True                 0.96                 0.11
+Volkswagen Group       Challenger                   alliance          75.19         87.02              263       0.71        True    False                 0.05                 0.85
+Ford Motor              Visionary  alliance or joint venture          72.49        108.42              150       0.71        True    False                 0.03                 0.93
+CATL                    Visionary  alliance or joint venture          71.80        108.26              171       0.43        True    False                 0.51                 0.46
+State Grid (CN)         Visionary  alliance or joint venture          66.75        106.07              672       0.94       False    False                 0.08                 0.64
+China Southern Grid     Visionary  alliance or joint venture          59.73        105.64              149       1.00       False    False                 0.06                 0.62
+Geely                Niche player                    no move          65.74         99.18              190       0.67        True    False                 0.23                 0.78
+Mercedes-Benz Group  Niche player                    no move          59.26         80.17              136       1.00       False    False                 0.04                 0.80
+
+stability = share of the 51 versions (Step 3 alternative weightings x Step 4 official, recipe and same-year rule) in which the firm keeps its group
+share_in_client_gap = share of the firm's new inventions (distinct families) in Toyota's gap areas: thin there and growing faster than the sector (Step 4, the Step 6 rule)
+move = form of the deal suggested by the group: Visionary -> acquire if buyable, else alliance or JV; Leader, Challenger -> alliance; Niche player -> co-development if at least 50% of its new inventions fall in Toyota's gap
+
+Spearman correlation of the two axes (candidates with both scores): 0.15 (close to 1 would mean the future axis only repeats the present one)
+
+Firms per group: {'Challenger': 4, 'Visionary': 4, 'Niche player': 2, 'client': 1, 'Leader': 1}
+Borderline firms: Honda Motor, Volkswagen Group, Ford Motor, CATL, Geely
+
+Step 5 done. Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step5

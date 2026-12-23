@@ -1,0 +1,143 @@
+test_known_country_families_cover_every_year (test_data_rules.BackwardOfficeTests.test_known_country_families_cover_every_year) ... ok
+test_only_ep_and_wo_references_are_counted (test_data_rules.BackwardOfficeTests.test_only_ep_and_wo_references_are_counted) ... ok
+test_earliest_filing_wins_and_national_beats_wo_on_the_same_day (test_data_rules.FirstFilingTests.test_earliest_filing_wins_and_national_beats_wo_on_the_same_day) ... ok
+test_imputation_uses_office_and_keeps_regional_offices_unknown (test_data_rules.FirstFilingTests.test_imputation_uses_office_and_keeps_regional_offices_unknown) ... ok
+test_empty_mapping_is_a_no_op (test_data_rules.FoldTests.test_empty_mapping_is_a_no_op) ... ok
+test_shared_family_counts_once_and_shares_add_up (test_data_rules.FoldTests.test_shared_family_counts_once_and_shares_add_up) ... ok
+test_without_share_column_drops_duplicates (test_data_rules.FoldTests.test_without_share_column_drops_duplicates) ... ok
+test_inventor_dropped_only_next_to_another_applicant (test_data_rules.InventorApplicantTests.test_inventor_dropped_only_next_to_another_applicant) ... ok
+test_no_inventor_column_keeps_everything (test_data_rules.InventorApplicantTests.test_no_inventor_column_keeps_everything) ... ok
+test_influence_without_self_citations (test_data_rules.SelfCitationTests.test_influence_without_self_citations) ... ok
+test_share (test_data_rules.SelfCitationTests.test_share) ... ok
+test_precision_by_block_with_wilson_interval (test_data_rules.ValidationReportTests.test_precision_by_block_with_wilson_interval) ... ok
+test_unlabelled_rows_are_refused (test_data_rules.ValidationReportTests.test_unlabelled_rows_are_refused) ... ok
+test_extract_and_score (test_future_score.EndToEndTests.test_extract_and_score) ... ok
+test_backward_citations_and_originality (test_future_score.SignalTests.test_backward_citations_and_originality) ... ok
+test_national_phase_entries_dated_with_the_pct_filing_date_do_not_count (test_future_score.SignalTests.test_national_phase_entries_dated_with_the_pct_filing_date_do_not_count) ... ok
+test_only_applications_filed_by_the_first_publication_count (test_future_score.SignalTests.test_only_applications_filed_by_the_first_publication_count) ... ok
+test_references_published_after_the_first_publication_are_dropped (test_future_score.SignalTests.test_references_published_after_the_first_publication_are_dropped) ... ok
+test_team_takes_the_largest_application_at_publication (test_future_score.SignalTests.test_team_takes_the_largest_application_at_publication) ... ok
+test_a_noisy_order_spreads_more_on_small_sets (test_future_score.SubsetSpreadTests.test_a_noisy_order_spreads_more_on_small_sets) ... ok
+test_perfect_order_stays_perfect_on_every_subset (test_future_score.SubsetSpreadTests.test_perfect_order_stays_perfect_on_every_subset) ... ok
+test_bootstrap_band_of_the_future_score (test_future_score.TargetAndScoreTests.test_bootstrap_band_of_the_future_score) ... ok
+test_choosing_a_size_free_way_of_adding_up (test_future_score.TargetAndScoreTests.test_choosing_a_size_free_way_of_adding_up) ... ok
+test_client_gap_is_the_step6_rule (test_future_score.TargetAndScoreTests.test_client_gap_is_the_step6_rule) ... ok
+test_client_overlap (test_future_score.TargetAndScoreTests.test_client_overlap) ... ok
+test_firm_aggregations_and_scale (test_future_score.TargetAndScoreTests.test_firm_aggregations_and_scale) ... ok
+test_firm_level_check_uses_the_real_share_of_winners (test_future_score.TargetAndScoreTests.test_firm_level_check_uses_the_real_share_of_winners) ... ok
+test_first_office_and_quadrant_groups (test_future_score.TargetAndScoreTests.test_first_office_and_quadrant_groups) ... ok
+test_precision_and_recall_at_k (test_future_score.TargetAndScoreTests.test_precision_and_recall_at_k) ... ok
+test_recipe_weights_keep_only_signals_that_raise_the_chance (test_future_score.TargetAndScoreTests.test_recipe_weights_keep_only_signals_that_raise_the_chance) ... ok
+test_target_counts_three_years_from_priority_and_marks_winners (test_future_score.TargetAndScoreTests.test_target_counts_three_years_from_priority_and_marks_winners) ... ok
+test_applicant_signals_use_earlier_families_and_earlier_citations_only (test_future_score.TechnologyTests.test_applicant_signals_use_earlier_families_and_earlier_citations_only) ... ok
+test_breadth_ignores_indexing_codes (test_future_score.TechnologyTests.test_breadth_ignores_indexing_codes) ... ok
+test_hot_and_young_subfields_use_only_earlier_years (test_future_score.TechnologyTests.test_hot_and_young_subfields_use_only_earlier_years) ... ok
+test_new_pairs_are_first_seen_in_the_familys_own_year (test_future_score.TechnologyTests.test_new_pairs_are_first_seen_in_the_familys_own_year) ... ok
+test_no_duplicates_when_the_pool_equals_the_scored_firms (test_future_score.ValidationPoolTests.test_no_duplicates_when_the_pool_equals_the_scored_firms) ... ok
+test_scored_first_then_the_wider_lists_folded_and_cut (test_future_score.ValidationPoolTests.test_scored_first_then_the_wider_lists_folded_and_cut) ... ok
+test_counts_use_complete_years_only (test_harmonise.TestFractionalCounting.test_counts_use_complete_years_only) ... ok
+test_same_firm_counts_once_per_family (test_harmonise.TestFractionalCounting.test_same_firm_counts_once_per_family) ... ok
+test_business_groups_only_when_switched_on (test_harmonise.TestGroupRules.test_business_groups_only_when_switched_on) ... ok
+test_joint_ventures_stay_separate (test_harmonise.TestGroupRules.test_joint_ventures_stay_separate) ... ok
+test_lookalike_names_are_not_merged (test_harmonise.TestGroupRules.test_lookalike_names_are_not_merged) ... ok
+test_majority_owned_subsidiaries (test_harmonise.TestGroupRules.test_majority_owned_subsidiaries) ... ok
+test_renamed_firms_and_ip_arms (test_harmonise.TestGroupRules.test_renamed_firms_and_ip_arms) ... ok
+test_spin_offs_follow_the_business (test_harmonise.TestGroupRules.test_spin_offs_follow_the_business) ... ok
+test_aulton_and_shanghai_dianba (test_harmonise.TestGroupRulesOnProdNames.test_aulton_and_shanghai_dianba) ... ok
+test_china_southern_power_grid (test_harmonise.TestGroupRulesOnProdNames.test_china_southern_power_grid) ... ok
+test_full_width_letters_and_east_asian_legal_forms (test_harmonise.TestGroupRulesOnProdNames.test_full_width_letters_and_east_asian_legal_forms) ... ok
+test_other_variants (test_harmonise.TestGroupRulesOnProdNames.test_other_variants) ... ok
+test_dotted_legal_forms (test_harmonise.TestLegalFormCleaning.test_dotted_legal_forms) ... ok
+test_other_alphabets_are_kept (test_harmonise.TestLegalFormCleaning.test_other_alphabets_are_kept) ... ok
+test_applicant_type_and_main_country (test_harmonise.TestLegalFormsAndGold.test_applicant_type_and_main_country) ... ok
+test_gold_standard_precision_recall (test_harmonise.TestLegalFormsAndGold.test_gold_standard_precision_recall) ... ok
+test_group_rules_still_work_after_method_a (test_harmonise.TestLegalFormsAndGold.test_group_rules_still_work_after_method_a) ... ok
+test_legal_form_examples (test_harmonise.TestLegalFormsAndGold.test_legal_form_examples) ... ok
+test_joint_ventures_stay_separate (test_harmonise.TestRulesFromTheHarmonisationCheck.test_joint_ventures_stay_separate) ... ok
+test_names_in_chinese (test_harmonise.TestRulesFromTheHarmonisationCheck.test_names_in_chinese) ... ok
+test_spellings_and_renames (test_harmonise.TestRulesFromTheHarmonisationCheck.test_spellings_and_renames) ... ok
+test_subsidiaries (test_harmonise.TestRulesFromTheHarmonisationCheck.test_subsidiaries) ... ok
+test_things_that_must_not_merge (test_harmonise.TestRulesFromTheHarmonisationCheck.test_things_that_must_not_merge) ... ok
+test_drops_truncated_years (test_helpers.TestCompleteYears.test_drops_truncated_years) ... ok
+test_keeps_top_n_on_complete_years_only (test_helpers.TestPoolOther.test_keeps_top_n_on_complete_years_only) ... ok
+test_last_complete_year (test_helpers.TestSettings.test_last_complete_year) ... ok
+test_every_year_sums_to_100 (test_helpers.TestShareOverTime.test_every_year_sums_to_100) ... ok
+test_columns_sum_to_100_and_other_is_last (test_helpers.TestShareTable.test_columns_sum_to_100_and_other_is_last) ... ok
+test_missing_component_is_not_zero (test_iea_local.IEADataTests.test_missing_component_is_not_zero) ... ok
+test_projection_never_enters_historical_panel (test_iea_local.IEADataTests.test_projection_never_enters_historical_panel) ... ok
+test_world_2025_uses_ev_total_once_and_disjoint_chargers (test_iea_local.IEADataTests.test_world_2025_uses_ev_total_once_and_disjoint_chargers) ... ok
+test_concentration_denominator_is_attributions (test_landscape.LandscapeIndicators.test_concentration_denominator_is_attributions) ... ok
+test_growth_zero_base_has_no_artificial_rate (test_landscape.LandscapeIndicators.test_growth_zero_base_has_no_artificial_rate) ... ok
+test_inactivity_has_no_invented_followup (test_landscape.LandscapeIndicators.test_inactivity_has_no_invented_followup) ... ok
+test_rta_denominator_includes_unowned_coded_family (test_landscape.LandscapeIndicators.test_rta_denominator_includes_unowned_coded_family) ... ok
+test_three_equal_owners_keep_one_family_credit (test_landscape.LandscapeIndicators.test_three_equal_owners_keep_one_family_credit) ... ok
+test_quadrant_on_the_real_numbers (test_magic_quadrant.EndToEndTests.test_quadrant_on_the_real_numbers) ... ok
+test_firms_without_a_present_score_are_not_placed (test_magic_quadrant.QuadrantTests.test_firms_without_a_present_score_are_not_placed) ... ok
+test_groups_at_the_medians_of_the_candidates (test_magic_quadrant.QuadrantTests.test_groups_at_the_medians_of_the_candidates) ... ok
+test_labels_do_not_overlap_when_there_is_room (test_magic_quadrant.QuadrantTests.test_labels_do_not_overlap_when_there_is_room) ... ok
+test_moves_by_group (test_magic_quadrant.QuadrantTests.test_moves_by_group) ... ok
+test_readings_for_the_client (test_magic_quadrant.QuadrantTests.test_readings_for_the_client) ... ok
+test_stability_counts_the_versions_that_keep_the_group (test_magic_quadrant.QuadrantTests.test_stability_counts_the_versions_that_keep_the_group) ... ok
+test_eurostat_ignores_wrong_A1_dimensions (test_pest_extended.ExtendedPESTTests.test_eurostat_ignores_wrong_A1_dimensions) ... /opt/conda/lib/python3.12/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+ok
+test_mixed_company_and_unknown_are_not_dropped (test_pest_extended.ExtendedPESTTests.test_mixed_company_and_unknown_are_not_dropped) ... ok
+test_social_series_and_populations (test_pest_extended.ExtendedPESTTests.test_social_series_and_populations) ... ok
+test_tracker_total_and_absence (test_pest_extended.ExtendedPESTTests.test_tracker_total_and_absence) ... ok
+test_step1_handoff_and_complete_step2_preserve_the_step1_universe (test_pipeline.ProjectFlowTests.test_step1_handoff_and_complete_step2_preserve_the_step1_universe) ... Sector: EV Charging Systems | env: PROD | years 2000-2025 | family year: earliest_filing_year | application year: appln_filing_year | complete years up to 2022
+/opt/conda/lib/python3.12/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+ok
+test_extract_and_score (test_present_score.EndToEndTests.test_extract_and_score) ... ok
+test_ep_only_success_needs_enough_applications (test_present_score.IndicatorTests.test_ep_only_success_needs_enough_applications) ... ok
+test_forward_citations_drop_self_citations_and_late_citations (test_present_score.IndicatorTests.test_forward_citations_drop_self_citations_and_late_citations) ... ok
+test_german_application_ignored_when_the_family_has_an_ep_application (test_present_score.IndicatorTests.test_german_application_ignored_when_the_family_has_an_ep_application) ... ok
+test_incomplete_citation_window_is_missing_not_zero (test_present_score.IndicatorTests.test_incomplete_citation_window_is_missing_not_zero) ... ok
+test_influence_within_cpc_subclass_and_year (test_present_score.IndicatorTests.test_influence_within_cpc_subclass_and_year) ... ok
+test_links_use_full_counting_inside_the_window (test_present_score.IndicatorTests.test_links_use_full_counting_inside_the_window) ... ok
+test_mean_method_is_100_for_the_average_firm (test_present_score.IndicatorTests.test_mean_method_is_100_for_the_average_firm) ... ok
+test_national_members_exclude_pct_requests_and_ep_translations (test_present_score.IndicatorTests.test_national_members_exclude_pct_requests_and_ep_translations) ... ok
+test_normalisation_by_priority_year (test_present_score.IndicatorTests.test_normalisation_by_priority_year) ... ok
+test_robustness_includes_every_scheme (test_present_score.IndicatorTests.test_robustness_includes_every_scheme) ... ok
+test_rrf_by_hand (test_present_score.IndicatorTests.test_rrf_by_hand) ... ok
+test_shared_portfolio_flags_kia_and_hyundai (test_present_score.IndicatorTests.test_shared_portfolio_flags_kia_and_hyundai) ... ok
+test_small_portfolios_are_pulled_toward_the_average (test_present_score.IndicatorTests.test_small_portfolios_are_pulled_toward_the_average) ... ok
+test_success_and_globalization (test_present_score.IndicatorTests.test_success_and_globalization) ... ok
+test_success_counts_each_office_once (test_present_score.IndicatorTests.test_success_counts_each_office_once) ... ok
+test_volume_is_a_share_of_all_window_families (test_present_score.IndicatorTests.test_volume_is_a_share_of_all_window_families) ... ok
+test_window_check_table (test_present_score.IndicatorTests.test_window_check_table) ... ok
+test_window_suggestion_stops_before_the_drop (test_present_score.IndicatorTests.test_window_suggestion_stops_before_the_drop) ... ok
+test_a_new_code_gets_no_invented_growth_rate (test_step2_rules.Step2RuleTests.test_a_new_code_gets_no_invented_growth_rate) ... ok
+test_empty_rta_keeps_schema (test_step2_rules.Step2RuleTests.test_empty_rta_keeps_schema) ... ok
+test_folded_firm_is_merged_before_the_screen (test_step2_rules.Step2RuleTests.test_folded_firm_is_merged_before_the_screen) ... ok
+test_relative_growth_uses_entire_sector (test_step2_rules.Step2RuleTests.test_relative_growth_uses_entire_sector) ... ok
+test_rta_coverage_and_unowned_sector_families (test_step2_rules.Step2RuleTests.test_rta_coverage_and_unowned_sector_families) ... ok
+test_screen_two_lists_and_the_client (test_step2_rules.Step2RuleTests.test_screen_two_lists_and_the_client) ... ok
+test_unequal_periods_and_zero_base_actor (test_step2_rules.Step2RuleTests.test_unequal_periods_and_zero_base_actor) ... ok
+test_codes_are_mapped_to_areas_and_unmapped_sector_codes_are_reported (test_step6.AreaTests.test_codes_are_mapped_to_areas_and_unmapped_sector_codes_are_reported) ... ok
+test_concentration_and_rank_in_an_area (test_step6.AreaTests.test_concentration_and_rank_in_an_area) ... ok
+test_granted_offices_leave_out_pct_requests_and_ep_translations (test_step6.AreaTests.test_granted_offices_leave_out_pct_requests_and_ep_translations) ... ok
+test_growth_relative_to_the_sector (test_step6.AreaTests.test_growth_relative_to_the_sector) ... ok
+test_rank_in_an_area_breaks_ties_by_name (test_step6.AreaTests.test_rank_in_an_area_breaks_ties_by_name) ... ok
+test_specialisation_and_position (test_step6.AreaTests.test_specialisation_and_position) ... ok
+test_the_config_maps_every_sector_code_exactly_once (test_step6.AreaTests.test_the_config_maps_every_sector_code_exactly_once) ... ok
+test_fit_quality_and_the_choice (test_step6.ChooseTests.test_fit_quality_and_the_choice) ... ok
+test_role_in_the_as_is_to_be_plan (test_step6.ChooseTests.test_role_in_the_as_is_to_be_plan) ... ok
+test_stance_core_specialised_generic (test_step6.ChooseTests.test_stance_core_specialised_generic) ... ok
+test_to_be_adds_the_target_to_the_client (test_step6.ChooseTests.test_to_be_adds_the_target_to_the_client) ... ok
+test_step6_on_an_invented_sector (test_step6.EndToEndTests.test_step6_on_an_invented_sector) ... /tmp/team09-step6-4_zrrju8/project/src/07_recommendation.py:485: UserWarning: Attempt to set non-positive ylim on a log-scaled axis will be ignored.
+  ax.set_ylim(ys.min() / 1.6, ys.max() * 1.9)
+ok
+test_overlap_and_the_integration_paradox (test_step6.ExplainTests.test_overlap_and_the_integration_paradox) ... ok
+test_persistence_family_share_and_citation_share (test_step6.ExplainTests.test_persistence_family_share_and_citation_share) ... ok
+test_vrio_from_patents (test_step6.ExplainTests.test_vrio_from_patents) ... ok
+test_vrio_verdict_chain (test_step6.ExplainTests.test_vrio_verdict_chain) ... ok
+test_yaml_yes_and_no_are_read_as_answers (test_step6.ExplainTests.test_yaml_yes_and_no_are_read_as_answers) ... ok
+test_an_alliance_with_a_minority_stake_is_an_equity_alliance (test_step6.RecommendTests.test_an_alliance_with_a_minority_stake_is_an_equity_alliance) ... ok
+test_core_is_owned_specialised_is_shared_generic_is_bought (test_step6.RecommendTests.test_core_is_owned_specialised_is_shared_generic_is_bought) ... ok
+test_the_recommendation_sentence (test_step6.RecommendTests.test_the_recommendation_sentence) ... ok
+
+----------------------------------------------------------------------
+Ran 131 tests in 47.137s
+
+OK

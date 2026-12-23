@@ -1,0 +1,182 @@
+# Team 09 · EV Charging Systems · client: Toyota
+# Step 6 · Matching the client's needs: choose ONE company, explain its competences, recommend the deal.
+# Every value below is a DESIGN DECISION, justified in docs/step6_method_notes.md.
+# Change a value here, then rerun:  python src/07_recommendation.py
+
+recommendation:
+
+  # ------------------------------------------------------------ inputs (made by Steps 0-5; no database needed)
+  client: TOYOTA MOTOR
+  quadrant_file: outputs/step5/magic_quadrant.csv          # group, buyable, stability of every firm (Step 5)
+  present_file: outputs/step3/present_score.csv            # influence, rank (Step 3)
+  future_file: outputs/step4/future_score.csv              # future score, rank (Step 4)
+  newest_file: outputs/step4/newest_families_of_the_firms.csv   # model score of every newest family (Step 4)
+  applicant_summary_file: outputs/step2/q2_applicant_summary.csv  # first year in the sector (Step 2)
+  subfield_growth_file: outputs/step2/q3_subfield_growth.csv     # growing and fading CPC subgroups (Step 2)
+  growth_file: outputs/step1/growth_by_base_year.csv             # sector CAGR (Step 1)
+
+  # ------------------------------------------------------------ years (the same periods as Steps 2-4)
+  recent_years: [2018, 2022]     # the client's competitive position and the area's holders (Step 2 recent period)
+  past_years: [2013, 2017]       # growth of each area: past vs recent period, relative to the sector (Step 2 rule)
+  decided_years: [2012, 2019]    # appropriability: granted offices of families old enough to be decided (Step 3 window)
+  newest_years: [2021, 2022]     # what each candidate brings now (Step 4 newest families; must equal
+                                 # future_score.newest_years, Step 4 stops otherwise)
+  persistence_years: [2015, 2022]  # imitability: in how many of these years the firm filed in its core area
+  citation_years: [2015, 2019]   # imitability: citations received by the area's families of these years ...
+  citation_horizon: 3            # ... within 3 years of their priority year (Step 4 horizon)
+
+  # ------------------------------------------------------------ the units of the client map: technology areas
+  # The 43 CPC subgroups of the sector (B60L 53, B60L 55) grouped into 11 technologies a board can read, using the
+  # official CPC titles (scheme B60L). Step 4 reads them too: Toyota's gap (thin and growing faster than the sector)
+  # is one rule for Steps 4, 5 and 6. side: where the technology sits. vehicle = on the car; interface = needs the
+  # car and the charger (or the swap station) to be designed together; infrastructure = the charging station alone.
+  # The script stops if a sector code is not in an area.
+  areas:
+    Wireless (inductive) charging:
+      side: interface
+      codes: [B60L53/12, B60L53/122, B60L53/124, B60L53/126, B60L53/34, B60L53/38, B60L53/39]
+    Plugs, connectors and cables:
+      side: interface
+      codes: [B60L53/14, B60L53/16, B60L53/18]
+    On-board chargers and converters:
+      side: vehicle
+      codes: [B60L53/20, B60L53/22, B60L53/24]
+    Charging stations and DC fast charging:
+      side: infrastructure
+      codes: [B60L53/10, B60L53/11, B60L53/30, B60L53/302, B60L53/305, B60L53/31, B60L53/32]
+    Automatic connection and positioning:
+      side: interface
+      codes: [B60L53/35, B60L53/36, B60L53/37]
+    Station storage and renewables:
+      side: infrastructure
+      codes: [B60L53/50, B60L53/51, B60L53/52, B60L53/53, B60L53/54, B60L53/55, B60L53/56, B60L53/57]
+    Smart charging and grid control:
+      side: interface
+      codes: [B60L53/60, B60L53/62, B60L53/63, B60L53/64, B60L53/67, B60L53/68]
+    Vehicle identification, data and payment:
+      side: interface
+      codes: [B60L53/65, B60L53/66, B60L53/665]
+    Battery swapping:
+      side: interface
+      codes: [B60L53/80]
+    Vehicle-to-grid:
+      side: vehicle
+      codes: [B60L55/00]
+    Charging methods (general):
+      side: interface
+      codes: [B60L53/00]
+
+  # ------------------------------------------------------------ 1. choose
+  cr4_specialised: 0.25   # an infrastructure area held for at least 25% by four firms is not "generic" (few suppliers)
+  min_fit: 0.5            # a candidate must have at least half of its newest families (distinct families) in the
+                          # client's gap areas (same share and threshold as Step 5's co-development rule)
+  fit_sensitivity: [0.4, 0.6]   # the pick is recomputed with these thresholds (choice_sensitivity.csv)
+  gap_growth_tolerance: 0.95    # sensitivity: areas where the client is thin and that grow at least this share as fast as
+                                # the sector are added to the gap, and the pick is recomputed (the rule itself needs > 1)
+  profile_top_n: 3        # the firms profiled in full (VRIO, scope, size, experience, ambidexterity, overlap)
+
+  # ------------------------------------------------------------ 2. explain: VRIO from a technological perspective
+  # value:       yes if the firm's patents are cited above the average family of the same year (Step 3 influence
+  #              >= 1) AND its new families in the gap are at least as promising as the average (gap quality >= 100);
+  #              partly if only one of the two
+  # rarity:      yes if the firm is among the top rare_top_rank holders of its core area; partly up to rare_partly_rank
+  # imitability: yes if the firm filed in its core area in at least min_persistence_years of persistence_years AND
+  #              its share of the area's citations is at least its share of the area's families (others build on it);
+  #              partly if only one of the two
+  # organization: qualitative, from public sources (below)
+  rare_top_rank: 3
+  rare_partly_rank: 10
+  min_persistence_years: 6
+  overlap_threshold: 0.5   # the integration-paradox 2 x 2: high overlap at 50% of the CPC main groups
+
+  # Organization (the O of VRIO) is not in patent data: evidence from public sources, checked on 8 Dec 2026.
+  # One entry per firm that can be profiled; a firm without an entry is "not assessed".
+  organization:
+    AULTON:
+      answer: "partly"
+      evidence: >-
+        Runs a swap network (531 stations connected at 30 April 2026, 214 own and 317 third-party; 130,000+ registered
+        EVs; 30+ swappable models co-developed with 16+ carmakers incl. FAW, Dongfeng, Changan, SAIC, BAIC, GAC), but
+        revenue fell from 1.16bn yuan (2023) to 677m (2025), it is still loss-making (net loss 307m yuan in 2025) and
+        it ranks third in swap operations behind NIO and CATL.
+      sources:
+        - https://cnevpost.com/2026/07/20/aulton-revives-hk-ipo-bid/
+        - https://thebambooworks.com/aulton-swaps-out-narrowing-losses-for-falling-revenue/
+    BOZHON PRECISION INDUSTRY TECHNOLOGY:
+      answer: "partly"
+      evidence: >-
+        Listed automation-equipment maker (Shanghai STAR Market, 688097) that builds swap-station equipment; its
+        battery-swap customers and the weight of swapping in its revenue were not verified in public sources.
+      sources:
+        - https://www.sse.com.cn/star/en/marketdata/snapshot/c/5485107.shtml
+    NIO:
+      answer: "yes"
+      evidence: >-
+        Operates the largest swap network in China (4,252 swap stations on 11 Nov 2026, 130m+ swaps), builds its own
+        5th-generation stations and grows through partners who own the stations; slower build-out than planned
+        (679 and 681 new stations in 2024 and 2025).
+      sources:
+        - https://cnevpost.com/2026/11/11/nio-power-teams-up-poly-property-swap-network
+        - https://cnevpost.com/2026/01/01/nio-aims-to-add-1000-swap-stations-2026/
+
+  # ------------------------------------------------------------ the client, as-is (qualitative, for the deck)
+  client_context:
+    # Toyota's rank among the patent holders of each area is written by 07_recommendation.py from the data
+    # (client_technology_map.csv, client_rank); only the qualitative part is here.
+    has: >-
+      For public fast charging Toyota relies on others: its 2026 BEVs carry the NACS (Tesla) inlet and it invested in
+      IONNA, the North American fast-charging joint venture of eight carmakers (July 2024).
+    sources:
+      - https://pressroom.toyota.com/toyota-invests-in-ev-charging-network-ionna-to-enhance-charging-access-for-customers/
+      - https://pressroom.toyota.com/toyotas-nacs-migration-is-about-more-than-just-the-charging-plug/
+    why_the_gap: >-
+      Swapping is Toyota's China option, not a global charging strategy. China pushes it: a purchase-subsidy carve-out
+      for swap models (2020), MIIT pilots in 11 cities for 1,000+ swap stations and 100,000 swap EVs (2021) and the
+      first national swap standards; foreign carmakers selling in China may need swap-capable "China variants"
+      (MERICS, May 2022). Toyota sells in China through FAW Toyota and GAC Toyota, and FAW and GAC already work with
+      Aulton. Outside China Toyota keeps plug charging (NACS inlet, IONNA).
+    why_the_gap_sources:
+      - https://merics.org/en/short-analysis/beijings-battery-swapping-bet-could-isolate-chinas-electric-car-industry
+      - https://www.caixinglobal.com/2021-10-29/industry-ministry-launches-program-to-support-ev-battery-swapping-101793558.html
+    ties_to_target:
+      AULTON: >-
+        Toyota Tsusho, the Toyota group's trading company, is already among Aulton's investors; Aulton works with FAW
+        and GAC, Toyota's joint-venture partners in China (FAW Toyota, GAC Toyota).
+
+  # ------------------------------------------------------------ the alternatives a board will ask about (public sources)
+  # Only the qualitative facts are typed here. Whether each firm is scored (its place on the Step 2 lists) and its
+  # fit (share of its newest families in the gap) are computed by 07_recommendation.py and printed before this text.
+  alternatives:
+    NIO: >-
+      The largest swap operator (4,252 stations in Nov 2026), but its stations are built around its own cars, it
+      competes with Toyota in China, and it cannot be bought: at most a partner.
+    CATL: >-
+      Toyota's battery partner since July 2019, with a fast-growing Choco-SEB swap network (2,520 stations in 200
+      cities by Sept 2026; 6,000 passenger-car stations planned for 2027). It is far too large to buy: the natural
+      second track is to extend the existing CATL agreement to swappable packs for Toyota's China models.
+    BOZHON PRECISION INDUSTRY TECHNOLOGY: >-
+      A listed maker of swap-station equipment (Shanghai STAR Market, 688097), specialised in battery swapping and
+      small enough to buy: if the Aulton alliance needs a second equipment source, it is the specialist to approach
+      (co-development, or a minority stake).
+  alternatives_sources:
+    - https://cnevpost.com/2026/11/13/catl-targets-6000-passenger-car-swap-stations-2027
+    - https://carnewschina.com/2026/10/22/catl-expands-battery-swapping-footprint-with-huawei/
+    - https://global.toyota/en/newsroom/corporate/28913488.html
+    - https://cnevpost.com/2026/11/11/nio-power-teams-up-poly-property-swap-network
+    - https://www.sse.com.cn/star/en/marketdata/snapshot/c/5485107.shtml
+
+  # ------------------------------------------------------------ 3. recommend: risks that patent data cannot measure
+  # Shown next to the measured risks (freedom to operate, protection outside China, overlap); sources as above.
+  qualitative_risks:
+    AULTON:
+      price: >-
+        Aulton refiled for a Hong Kong IPO on 19 July 2026 (sponsor CMB International): a contested pre-IPO deal
+        invites the winner's curse. Set a walk-away price before talking; buying after the listing is also possible.
+      co_investors: >-
+        NIO Capital holds 5.53% (William Li, NIO's founder, is one of its managing partners): a competitor's investor
+        sits on the cap table.
+      technology: >-
+        Battery swapping is mostly a Chinese, fleet-led model (taxis, ride hailing, trucks); it may not become a
+        dominant design for private cars or outside China.
+      sources:
+        - https://cnevpost.com/2026/07/20/aulton-revives-hk-ipo-bid/

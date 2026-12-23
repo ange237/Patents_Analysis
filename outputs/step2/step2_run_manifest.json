@@ -1,0 +1,55 @@
+{
+  "method": "competition-and-screening",
+  "core_outputs": [
+    "q1_concentration_annual.csv",
+    "q1_cr4_leaders.csv",
+    "sector_participation_annual.csv",
+    "q2_inactivity_3y.csv",
+    "q2_applicant_summary.csv",
+    "q3_subfield_growth.csv",
+    "q3_specialization_rta.csv",
+    "q4_player_screening.csv",
+    "q4_screening_sensitivity.csv",
+    "08_concentration_annual.png",
+    "10_participation.png",
+    "11_inactivity_3y.png",
+    "12_subfield_growth.png",
+    "13_specialization_rta.png"
+  ],
+  "past_period": [
+    2013,
+    2017
+  ],
+  "recent_period": [
+    2018,
+    2022
+  ],
+  "last_complete_year": 2022,
+  "thresholds": {
+    "growth_base": 10,
+    "screen_recent_families": 10,
+    "screen_active_years": 2,
+    "min_coded_coverage_pct": 50
+  },
+  "screen": {
+    "top_n_per_list": 6,
+    "present_window": [
+      2012,
+      2019
+    ],
+    "min_window_families": 10,
+    "client": "TOYOTA MOTOR",
+    "names_on_the_lists_incl_client": 12,
+    "fold_into": {
+      "KIA": "HYUNDAI MOTOR"
+    },
+    "sensitivity_n": [
+      5,
+      6,
+      10,
+      15
+    ]
+  },
+  "step1_source_sha256": "897b5da67017a10936e79b8d0ac6d2376215ac2ebe38bdc40db695a0f2e0459f",
+  "other_files_note": "Only the outputs listed in core_outputs belong to this run."
+}

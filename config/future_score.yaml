@@ -1,0 +1,107 @@
+# Team 09 · EV Charging Systems · client: Toyota
+# Step 4 · Future score of the firms scored in Step 3.
+# Every value below is a DESIGN DECISION, justified in docs/step4_method_notes.md.
+# Change a value here, then rerun:  python src/05_future_score.py score
+
+future_score:
+
+  # ------------------------------------------------------------ which firms
+  firms_file: outputs/step3/present_score.csv   # the firms of the Step 2 screen, with their present score and role
+  client: TOYOTA MOTOR      # scored and shown as a reference (marked differently), never a target
+
+  # ------------------------------------------------------------ the groups of families
+  # By priority year. The split is by TIME: learn from the past, test on later years, score the newest.
+  history_years: [2000, 2007]   # only used as history for "new combination" and "hot subfield"
+  train_years: [2008, 2015]     # the models learn here
+  validation_years: [2013, 2015]   # the last train years: methods learned on 2008-2012 are compared here, and the
+                                   # model (and model or recipe) is CHOSEN here, never on the test years
+  test_years: [2016, 2020]      # measured once, after the choice: models, recipe and baselines (outcome known: 2020
+                                # is the last year whose 3-year window ends by last_citation_year)
+  newest_years: [2021, 2022]    # the filings we score: the last two complete years, whose outcome is not known yet
+                                # (kickoff: "score the last 1-2 years of published applications"); 2022 = last
+                                # complete year in our PATSTAT edition. Same years in config/recommendation.yaml
+
+  # ------------------------------------------------------------ what a "winner" is
+  horizon: 3                # citations from other families within 3 years of the priority year
+  last_citation_year: 2023  # same as Step 3: citing families complete up to 2023
+  top_share: 0.20           # winner = strictly above the 80th percentile of its comparison group (and >= 1 citation)
+  # Comparison group. Compared with the same year only, US-first families are winners far more often than
+  # German-first ones (citing habits of the offices, not quality; fairness/winners_by_first_office.csv).
+  # The same-year rule is kept as the robustness check ('fairness').
+  winner_comparison: year_and_office   # year_and_office (official) or year
+
+  # ------------------------------------------------------------ the signals
+  # All known on the day the family is first published (no "leakage" from the future).
+  # CPC codes: those of the applications filed by first publication; references: those published by then (EP and
+  # WO search reports, dated by the publication that prints them). CPC codes are today's (reclassification): a limit.
+  # "Filed by first publication" also needs the application to be published with the family: PATSTAT dates a PCT
+  # national/regional phase entry (and a divisional) with the filing date of its parent, so an entry made at 30 months
+  # looks filed before the first publication. Such entries are published a year or more later; real early filings
+  # within a few weeks. An application counts only if published within this many days of the family's first publication.
+  max_publication_lag_days: 183
+  features:
+    - n_inventors           # 4.1 team
+    - n_applicants
+    - academic
+    - family_size_pub       # 4.2 family at first publication
+    - pct_pub
+    - backward_pat          # 4.3 prior art and closeness to science
+    - backward_npl
+    - originality           # 4.4
+    - new_pair              # 4.5 new combination of technologies in the sector
+    - new_pair_far
+    - n_groups              # 4.7 breadth
+    - n_subclasses
+    - hot_subfield          # added for EV charging
+    - young_subfield
+  backward_citation_offices: [EP, WO]   # prior art and originality from EP and WO search reports only: they are
+                                        # published with the application or soon after; references printed on later
+                                        # US/KR/JP/CN grants would leak the grant (docs/step4_method_notes.md, 4)
+  hot_subfields:
+    prefixes: ["B60L53/", "B60L55/"]   # the subfields of Step 2 (full CPC codes under these)
+    period: 3               # growth of the 3 years before the priority year vs the 3 years before those
+    min_base: 10            # same rule as Step 2: a subfield needs >= 10 families in the earlier period
+    young_within: 3         # "young" subfield: first seen in the sector at most 3 years before
+
+  # ------------------------------------------------------------ the applicant's track record (candidate signals)
+  # Two firm-level ideas: a firm's age-normalised citation rank and its filing growth. Measured on a family that has just been published they do not exist yet, so here they are
+  # measured on the family's APPLICANT, with its earlier families only and the citations published before the
+  # family's priority year (no leakage). They are a CANDIDATE set: the validation years decide whether they stay.
+  applicant_signals:
+    - applicant_track_record    # mean citation percentile (within priority year) of the applicant's earlier families
+    - applicant_momentum        # log growth of the applicant's sector filings, last 3 years vs the 3 before
+    - applicant_prior_families  # log(1 + the applicant's sector families of the last 5 years): experience
+  applicant_window: 5           # earlier families: priority years t-5 .. t-1
+  applicant_period: 3           # filing growth: t-3 .. t-1 against t-6 .. t-4
+  choose_signals: auto          # auto = add the applicant signals only if, on the VALIDATION years, they raise the
+                                # best average precision by at least min_gain; or force: base, extended
+  min_gain: 0.005               # a simpler score unless the extra signals clearly help
+
+  # ------------------------------------------------------------ models
+  svm_max_train: 15000      # the SVM is slow on large samples: it learns on a random 15,000 families at most
+  random_state: 0
+  choose: auto              # auto = recipe or best model, whichever has the higher average precision on the
+                            # VALIDATION years; or force: model, recipe
+
+  # ------------------------------------------------------------ from patents to firms
+  # Declared BEFORE looking at the test years, and chosen to fit the client: Toyota wants partners or targets whose NEW inventions are good on average, and the
+  # present score already rewards size, so the future score must not. The other aggregations are reported
+  # next to it (rank_if_*), with a firm-level check on the test years (aggregation_choice.csv), not used to choose.
+  aggregation: mean
+  aggregation_candidates: [mean, top_decile, top3, max]
+  size_free_limit: 0.5      # in the check: size-free = |Spearman with the number of newest families| <= 0.5
+  min_test_families: 5      # firm-level check: firms with at least 5 families in the test years
+  validation_pool_top_n: 15 # the firm-level checks (back-test, size dependence, fairness) run on the Step 2 lists cut
+                            # at 15 per list, not only on the scored firms: a Spearman correlation on about ten firms
+                            # is mostly noise. They test the method (how families add up to a firm), not the shortlist.
+  subset_draws: 2000        # how noisy the check would be on as few firms as we score: the same Spearman on random
+                            # sets of that size drawn from the wider pool (firm_check_subsets.csv)
+  min_newest_families: 3    # flagged below this; a firm with no newest family gets 0
+  # The model outputs are ranking scores, not calibrated probabilities (class_weight="balanced"): the future score is
+  # their mean per firm, divided by the average firm (100). Read it as a relative score.
+  bootstrap_draws: 1000     # 90% band of each firm's future score, resampling its newest families
+
+  # ------------------------------------------------------------ patent offices (winner rule and fairness check)
+  # First office = office of the family's earliest application. 'python src/05_future_score.py fairness'
+  # reruns the chosen method with the OTHER winner rule and compares the two rankings.
+  fairness_offices: [CN, US, JP, KR, DE, EP, WO]   # first offices kept apart; the rest are grouped as "other"

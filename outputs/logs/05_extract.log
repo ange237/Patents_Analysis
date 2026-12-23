@@ -1,0 +1,21 @@
+Sector: EV Charging Systems | env: PROD | years 2000-2025 | family year: earliest_filing_year | application year: appln_filing_year | complete years up to 2022
+
+=== 1/6 Applications with filing and first-publication dates (TLS201) ===
+114,716 applications of 54,274 families
+
+=== 2/6 CPC codes of each application (TLS224) ===
+1,725,393 (application, CPC code) rows
+
+=== 3/6 Inventors and applicants of each application, families 2008-2022 (TLS207, TLS206) ===
+108,336 applications with people
+
+=== 4/6 Patents cited at publication, with the date of the citing publication (TLS211, TLS212; no EXA/OPP) ===
+1,149,335 (application, cited patent) pairs
+
+=== 5/6 Non-patent documents cited at publication ===
+100,621 (application, cited document) pairs
+
+=== 6/6 CPC subclasses of the cited patents (for originality) ===
+262,919 cited patents with a CPC code
+
+Extract done. Now run:  python src/05_future_score.py score

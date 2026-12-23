@@ -1,0 +1,13 @@
+rule,ranked_by,pick,firms_compared,basis
+fit >= 50%,gap contribution,AULTON,2,size
+fit >= 40%,gap contribution,AULTON,2,size
+fit >= 60%,gap contribution,AULTON,1,size
+fit >= 50%,gap quality only,CATL,2,quality
+fit >= 40%,gap quality only,CATL,2,quality
+fit >= 60%,gap quality only,AULTON,1,quality
+fit >= 50%,gap families only,AULTON,2,size
+fit >= 50%,share of the gap,AULTON,2,size
+no fit threshold (at least 10 gap families),gap quality only,STATE GRID (CN),7,quality
+no fit threshold,gap contribution,AULTON,11,size
+"looser gap (areas growing at least 95% as fast as the sector), fit >= 50%",gap contribution,AULTON,9,looser gap
+"looser gap (areas growing at least 95% as fast as the sector), fit >= 50%",gap quality only,HYUNDAI MOTOR,9,looser gap

@@ -1,0 +1,94 @@
+"""Step 0: clean the extracted applicants (name harmonisation, src/harmonise.py).
+
+Run from the project root: python src/02_clean.py
+Requires the hand-off written by src/01_extract.py (checked against its file hashes).
+Then run src/landscape.py.
+"""
+import hashlib
+import json
+import sys
+from importlib.metadata import version, PackageNotFoundError
+
+import pandas as pd
+
+from settings import ROOT, ENV, STEP0_DIR, TOP_APPLICANTS, USE_BUSINESS_GROUPS, _cfg
+
+from harmonise import (
+    applicant_info, drop_inventor_applicants, family_applicants, harmonise, joint_ventures_found, merge_report,
+    name_version_comparison, top_applicants,
+)
+from helpers import save_table
+
+
+def main():
+    # Reload the exact DataFrame produced by this project's 01_extract.py.
+    raw_path = STEP0_DIR / "raw_applicants.pkl"
+    manifest_path = STEP0_DIR / "extraction_manifest.json"
+    if not raw_path.is_file() or not manifest_path.is_file():
+        raise FileNotFoundError("Run python src/01_extract.py first.")
+    extraction = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for filename, expected in extraction["source_sha256"].items():
+        if hashlib.sha256((ROOT / filename).read_bytes()).hexdigest() != expected:
+            raise ValueError("Extraction settings changed: rerun 01_extract.py.")
+    if hashlib.sha256(raw_path.read_bytes()).hexdigest() != extraction["raw_sha256"]:
+        raise ValueError("Extracted data changed: rerun 01_extract.py.")
+    raw = pd.read_pickle(raw_path)
+    if _cfg["applicants"].get("drop_inventor_applicants", True):
+        raw, dropped = drop_inventor_applicants(raw)
+        print(f"Inventor-applicants left out (family has another applicant): {dropped:,} rows"
+              + ("" if "invt_seq_nr" in raw else " (extract without invt_seq_nr: rerun 01_extract.py)"))
+    # ------------------------------------------------------------ 3. applicant names
+    print("\n=== 3. Applicant name harmonisation ===")
+    harmonised = harmonise(raw, use_business_groups=USE_BUSINESS_GROUPS)
+    print(f"{len(harmonised):,} family-applicant rows, {harmonised['family_id'].nunique():,} families "
+          f"| business groups merged: {USE_BUSINESS_GROUPS}")
+
+    comparison = name_version_comparison(harmonised)
+    print(comparison.round(1).to_string(index=False))
+    save_table(comparison, STEP0_DIR / "applicant_name_versions.csv", index=False)
+
+    merges = merge_report(harmonised)
+    save_table(merges, STEP0_DIR / "applicant_name_merges.csv", index=False)
+    print(f"{len(merges):,} PSN names merged into {merges['applicant'].nunique()} groups "
+          f"(check applicant_name_merges.csv by eye)")
+
+    jv = joint_ventures_found(harmonised)
+    print(f"{len(jv)} joint ventures kept separate:", *jv, sep="\n  ")
+
+    fam_app = family_applicants(harmonised)
+    # Preserve 1/n credits exactly; report-table rounding would corrupt Step 2.
+    handoff = STEP0_DIR / "sector_family_applicants.csv"
+    fam_app.to_csv(handoff, index=False)
+    source_files = ["config/sector.yaml", "src/harmonise.py", "src/patstat_queries.py", "src/settings.py"]
+    # Keep applicant-sector metadata from the same extraction for collaboration analysis.
+    metadata_path = STEP0_DIR / "sector_family_applicant_sectors.csv"
+    meta_cols = ["family_id", "year", "applicant", "psn_sector"] + (["ctry"] if "ctry" in harmonised else [])
+    harmonised[meta_cols].drop_duplicates().to_csv(metadata_path, index=False)
+    manifest = {"metadata_sha256": hashlib.sha256(metadata_path.read_bytes()).hexdigest(), "environment": ENV, "python": sys.version,
+                "source_sha256": {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in source_files},
+                "applicants_sha256": hashlib.sha256(handoff.read_bytes()).hexdigest()}
+    (STEP0_DIR / "handoff_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    # Capture versions on the machine that actually runs the pipeline (TIP), never the author's laptop.
+    packages = ["epo-tipdata", "pandas", "numpy", "matplotlib", "SQLAlchemy", "PyYAML", "openpyxl", "scipy",
+                "scikit-learn"]
+    installed = []
+    for package in packages:
+        try:
+            installed.append(f"{package}=={version(package)}")
+        except PackageNotFoundError:
+            print(f"Version metadata unavailable for {package}; check TIP with pip show.")
+    (ROOT / "requirements-tip.txt").write_text("# Captured on the pipeline runtime\n" + "\n".join(installed) + "\n", encoding="utf-8")
+
+    top = top_applicants(harmonised, TOP_APPLICANTS)
+    if "ctry" in harmonised:      # type and main country of each applicant, for the deck's table
+        info = applicant_info(harmonised[harmonised.year <= harmonised.year.max()])
+        info.to_csv(STEP0_DIR / "applicant_info.csv")
+        top = top.join(info[["country", "country_family_coverage_pct"]])
+    print(top.round(1).to_string())
+    save_table(top, STEP0_DIR / f"applicants_top{TOP_APPLICANTS}.csv")
+
+    print("\nStep 0 done. Outputs in", STEP0_DIR)
+
+
+if __name__ == "__main__":
+    main()

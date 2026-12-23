@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-12-17T18:34:05.563390+00:00",
+  "n_families": 200,
+  "seed": 42,
+  "drawn_from": "outputs/step3/cache/families.pkl (sector families, priority years 2000-2022)",
+  "tables": {
+    "families.csv": {
+      "sample_rows": 200,
+      "full_rows": 54274,
+      "source": "outputs/step3/cache/families.pkl",
+      "source_sha256": "5309844919328e0853a0df7f2c8dd8c18570b00f16f69e91649012e744e08da6"
+    },
+    "applications.csv": {
+      "sample_rows": 461,
+      "full_rows": 114716,
+      "source": "outputs/step4/cache/apps.pkl",
+      "source_sha256": "8b1d64fae4fd4fc16d49d99a3046b981ddee11527e4e6eb7b2bb7077988287f2"
+    },
+    "application_members.csv": {
+      "sample_rows": 461,
+      "full_rows": 114716,
+      "source": "outputs/step3/cache/members.pkl",
+      "source_sha256": "54a61c0d3d7b36545174449ad65d9ee9627eac0b37a0c9d92db924c8a455f64c"
+    },
+    "application_cpc.csv": {
+      "sample_rows": 7033,
+      "full_rows": 1725393,
+      "source": "outputs/step4/cache/cpc.pkl",
+      "source_sha256": "fb4a01c5cc7cf04a5f00702dc3a8ebf64197b6a63f774e500bf25506508a6bc4"
+    },
+    "applicants.csv": {
+      "sample_rows": 516,
+      "full_rows": 161482,
+      "source": "outputs/step0/raw_applicants.pkl",
+      "source_sha256": "8696692cb2a8b56334ca0fce36f5af6bae2c9cfe1dd53f62882db6f19a24e368"
+    }
+  }
+}

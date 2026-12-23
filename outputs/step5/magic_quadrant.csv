@@ -1,0 +1,13 @@
+firm,present_score,future_score,newest_families,group,stability,borderline,buyable,reading,share_leader,share_challenger,share_visionary,share_niche_player,overlap_with_client,share_in_client_gap,gap_families,gap_areas,fills_client_gap,move,shares_portfolio_with
+TOYOTA MOTOR,84.87,109.622,526,client,,False,False,,0.0,0.0,0.0,0.0,,,,,False,,
+HYUNDAI MOTOR,84.65,118.04,296,Leader,1.0,False,False,,1.0,0.0,0.0,0.0,0.859,0.08,23.0,Battery swapping,False,alliance,
+HUAWEI,83.013,96.232,146,Challenger,1.0,False,False,partner?,0.0,1.0,0.0,0.0,0.77,0.034,5.0,Battery swapping,False,alliance,
+HONDA MOTOR,74.478,94.182,179,Challenger,0.706,True,False,partner?,0.0,0.706,0.0,0.294,0.781,0.232,41.0,Battery swapping,False,alliance,
+AULTON,76.607,87.165,329,Challenger,0.882,False,True,partner?,0.0,0.882,0.0,0.118,0.113,0.964,317.0,Battery swapping,True,alliance,
+VOLKSWAGEN GROUP,75.193,87.025,263,Challenger,0.706,True,False,partner?,0.0,0.706,0.0,0.294,0.847,0.046,12.0,Battery swapping,False,alliance,
+FORD MOTOR,72.489,108.419,150,Visionary,0.706,True,False,partner?,0.294,0.0,0.706,0.0,0.931,0.027,4.0,Battery swapping,False,alliance or joint venture,
+CATL,71.804,108.259,171,Visionary,0.431,True,False,partner?,0.235,0.118,0.431,0.216,0.455,0.509,87.0,Battery swapping,True,alliance or joint venture,
+STATE GRID (CN),66.746,106.07,672,Visionary,0.941,False,False,partner?,0.059,0.0,0.941,0.0,0.645,0.079,32.0,Battery swapping,False,alliance or joint venture,
+CHINA SOUTHERN POWER GRID,59.727,105.637,149,Visionary,1.0,False,False,partner?,0.0,0.0,1.0,0.0,0.62,0.057,6.0,Battery swapping,False,alliance or joint venture,
+GEELY,65.74,99.182,190,Niche player,0.667,True,False,,0.0,0.0,0.333,0.667,0.775,0.231,43.0,Battery swapping,False,no move,
+MERCEDES-BENZ GROUP,59.255,80.167,136,Niche player,1.0,False,False,,0.0,0.0,0.0,1.0,0.804,0.044,6.0,Battery swapping,False,no move,

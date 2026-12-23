@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-12-19T09:38:13.810600+00:00",
+  "method": "model",
+  "best_model": "Boosted trees",
+  "aggregation": "mean",
+  "offices": [
+    "CN",
+    "US",
+    "JP",
+    "KR",
+    "DE",
+    "EP",
+    "WO"
+  ],
+  "official_rule": "year_and_office",
+  "alternative_rule": "year",
+  "spearman_official_vs_alternative": 0.874,
+  "test_average_precision_alternative": {
+    "Boosted trees (alternative rule)": 0.2448,
+    "Baseline: countries at first publication": 0.1973,
+    "Baseline: originality alone": 0.1763,
+    "Random ranking": 0.1761
+  },
+  "firms_changing_group": {
+    "CATL": {
+      "group_official": "Visionary",
+      "group_alternative": "Niche player"
+    },
+    "GEELY": {
+      "group_official": "Niche player",
+      "group_alternative": "Visionary"
+    }
+  },
+  "main_run": "2026-12-19T09:38:05.195426+00:00"
+}

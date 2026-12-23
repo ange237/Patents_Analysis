@@ -1,0 +1,15 @@
+,coefficient,mean_abs_shap,direction,recipe_weight,plain_name
+n_inventors,0.2266,0.159,raises,0.209,inventors in the team
+n_applicants,0.0712,0.0404,raises,0.0531,co-applicants
+academic,0.0911,0.0513,raises,0.0674,university or public lab
+family_size_pub,0.244,0.1515,raises,0.1992,countries at first publication
+pct_pub,0.1331,0.1077,raises,0.1416,international (PCT) filing
+backward_pat,0.0666,0.0417,raises,0.0548,prior patents cited
+backward_npl,0.0068,0.0011,raises,0.0014,scientific papers cited
+originality,-0.0832,0.0603,lowers,0.0,originality (varied prior art)
+new_pair,-0.0932,0.0667,lowers,0.0,new technology combination
+new_pair_far,-0.0021,0.0013,lowers,0.0,new combination of distant fields
+n_groups,0.093,0.0687,raises,0.0903,technologies covered (groups)
+n_subclasses,0.1873,0.1392,raises,0.183,technologies covered (subclasses)
+hot_subfield,-0.0281,0.0251,lowers,0.0,in fast-growing subfields
+young_subfield,-0.0142,0.0013,lowers,0.0,in a young subfield

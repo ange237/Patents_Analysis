@@ -1,0 +1,59 @@
+# Team 09 · EV Charging Systems · client: Toyota
+# Step 3 · Present score of the screened firms.
+# Every value below is a DESIGN DECISION: it is
+# justified in docs/step3_method_notes.md and in the technical appendix.
+# Change a value here, then rerun:  python src/04_present_score.py score
+
+present_score:
+
+  # ------------------------------------------------------------ which years
+  # One window for all firms and all four indicators, chosen from
+  # outputs/step3/01_window_check.png. The strict end (2015, before the grant share drops)
+  # would leave the emerging firms with almost no families: most of them file regularly in the sector
+  # only from 2016. We end in 2019 and make young families comparable by comparing each family only with
+  # families of the SAME priority year (influence AND success).
+  window: [2012, 2019]      # the Step 2 screen counts families in the same years (sector.yaml, step2)
+
+  # ------------------------------------------------------------ which firms
+  # Exactly the firms of the Step 2 screen (rule in config/sector.yaml, step2); none is added by hand.
+  shortlist_file: outputs/step2/q4_player_screening.csv
+  applicant_summary_file: outputs/step2/q2_applicant_summary.csv   # every applicant: the broad reference pool
+  client: TOYOTA MOTOR      # scored and shown on the charts as the client's benchmark, never a target
+  min_families: 10          # a firm with fewer families in the window is NOT scored
+                            # (its rates would be noise); it keeps its future score and is shown beside the quadrant
+  small_portfolio_k: 10     # influence, success and globalization are pulled toward the sector average:
+                            # (n * firm mean + k * sector mean) / (n + k); 10 families = half own value, half average.
+                            # the ranking without it is a robustness check
+  shared_portfolio_threshold: 0.8   # flag two firms when one co-owns >= 80% of its families with the other
+  fold_into:                # firms scored as ONE firm in Steps 2-6 (their families pooled, each family counted once);
+                            # the Step 2 screen folds them before drawing its lists (landscape.py reads this key)
+    KIA: HYUNDAI MOTOR      # Kia co-owns 99.8% of its 2012-2019 families with Hyundai Motor: one portfolio, one bubble
+
+  # ------------------------------------------------------------ influence
+  influence_cohort: year_and_office   # each family compared with the families of the same priority year AND the
+                            # same office of first filing (as the Step 4 target): year-normalised influence was 2.19
+                            # for US-first and 0.62 for German-first families, a habit of the offices. 'year' = the
+                            # same-year rule, reported as a robustness check. Needs the Step 4 extract (apps.pkl).
+  first_offices: [CN, US, JP, KR, DE, EP, WO]   # the others are grouped as "other"
+  citation_window: 3        # forward citations within 3 years of first publication;
+                            # 5 years would be incomplete for 2018-2019 families. 5 and 7 years are reported as checks.
+  cpc_cohort_min_families: 5   # robustness check: 5-year citations compared within CPC
+                               # subclass x priority year; cohorts below 5 families are not used
+  last_citation_year: 2023  # last complete year of citing families in this PATSTAT edition: about 53,000 citing
+                            # families in 2022 and 2023, then 39,000 (2024) and 25,000 (2025), still filling up
+
+  # ------------------------------------------------------------ success
+  # Main measure: share of national offices that granted each invention,
+  # because many of our firms file mostly in China. EP-only is reported as a check.
+  # In a family with an EP application, the German (DE) application is not counted (see method notes).
+  success_relative_to_year: true   # each family's grant share / mean of the same priority year (1 = average);
+                                   # recent applications are still pending, so raw shares would punish young firms
+  min_ep_applications: 5    # below this, the EP-only check is left blank for that firm
+
+  # ------------------------------------------------------------ combining
+  method: rrf               # rrf = Reciprocal Rank Fusion of the positions; or: mean
+  weights:                  # must sum to 1; justification in docs/step3_method_notes.md
+    influence: 0.30
+    globalization: 0.30
+    volume: 0.20
+    success: 0.20

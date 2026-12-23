@@ -1,0 +1,932 @@
+
+
+##### run_all.py started 2026-12-19 10:06:40 (steps: 01_extract, 02_clean, landscape, 04_extract, 05_extract, 04_score, 05_score, 05_fairness, 06_quadrant, 07_recommendation, 08_results, tests)
+
+====================================================================================================
+[10:06:40] 01_extract: src/01_extract.py
+====================================================================================================
+Sector: EV Charging Systems | env: PROD | years 2000-2025 | family year: earliest_filing_year | application year: appln_filing_year | complete years up to 2022
+
+=== 1. Sector size (all years, before the time window) ===
+                                                                families
+CPC or keywords                                                    89109
+after excluding B63/B64 (all) and F03D (keyword-only families)     86329
+excluded                                                            2780
+CPC block (B60L 53, B60L 55/00)                                    78335
+keyword block                                                      17419
+found by keywords only (after exclusion)                           10749
+without a patent of invention (utility models only)                 5770
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step0/sector_size.csv
+
+=== 2. Validation sample: skipped (reviewed samples are not bundled in the submitted archive) ===
+Extraction done. Run python src/02_clean.py next.
+[01_extract] done in 243s
+
+====================================================================================================
+[10:10:43] 02_clean: src/02_clean.py
+====================================================================================================
+Inventor-applicants left out (family has another applicant): 15,293 rows
+
+=== 3. Applicant name harmonisation ===
+146,189 family-applicant rows, 78,396 families | business groups merged: False
+name_version  rows_with_name (%)  distinct_names  top10_share (%)
+ person_name               100.0           22038             10.0
+    psn_name               100.0           20208             12.4
+    han_name               100.0           21538              9.6
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step0/applicant_name_versions.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step0/applicant_name_merges.csv
+1,403 PSN names merged into 55 groups (check applicant_name_merges.csv by eye)
+20 joint ventures kept separate:
+  BEIJING FOTON DAIMLER AUTOMOTIVE COMPANY
+  BEIJING HYUNDAI MOTOR COMPANY
+  BYD TOYOTA ELECTRIC VEHICLE TECHNOLOGY CO., LTD.
+  DONGFENG MOTOR CO., LTD. DONGFENG NISSAN MOTOR COMPANY
+  DONGFENG MOTOR CO., LTD. DONGFENG NISSAN PASSENGER CAR CO., LTD.
+  DONGFENG NISSAN MOTOR CO., LTD.
+  DONGFENG PEUGEOT CITROEN AUTOMOBILE COMPANY
+  FAW TOYOTA MOTOR CO., LTD.
+  FAW-VOLKSWAGEN AUTOMOTIVE CO., LTD.
+  FAW-VOLKSWAGEN AUTOMOTIVE CO., LTD. FOSHAN BRANCH
+  FAW-VOLKSWAGEN AUTOMOTIVE COMPANY
+  GAC NIO NEW ENERGY AUTOMOTIVE TECHNOLOGY COMPANY
+  GAC TOYOTA MOTOR COMPANY
+  GAC WEILAI NEW ENERGY VEHICLE TECHNOLOGY COMPANY
+  GUANGQI HONDA AUTOMOBILE COMPANY
+  JIANGSU YUEDA KIA MOTORS CO., LTD.
+  SAIC GENERAL MOTORS CORPORATION
+  SAIC GM WULING AUTOMOBILE CO., LTD.
+  SAIC VOLKSWAGEN AUTOMOTIVE COMPANY
+  SAIC-GM-WULING AUTOMOBILE COMPANY
+Version metadata unavailable for epo-tipdata; check TIP with pip show.
+                                                          families (fractional)  PSN names merged        type  share of named families (%) country  country_family_coverage_pct
+applicant                                                                                                                                                                      
+TOYOTA MOTOR                                                             1824.1                22     COMPANY                          3.4      JP                         93.1
+VOLKSWAGEN GROUP                                                         1321.9                30     COMPANY                          2.4      DE                         99.4
+STATE GRID (CN)                                                          1207.1               725     COMPANY                          2.2      CN                          2.0
+FORD MOTOR                                                                767.8                 6     COMPANY                          1.4      US                         99.9
+HONDA MOTOR                                                               758.4                10     COMPANY                          1.4      JP                         93.5
+HYUNDAI MOTOR                                                             744.5                 6     COMPANY                          1.4      KR                         99.1
+MERCEDES-BENZ GROUP                                                       697.6                 9     COMPANY                          1.3      DE                         92.4
+ROBERT BOSCH                                                              596.2                12     COMPANY                          1.1      DE                         99.4
+AULTON                                                                    591.2                21     COMPANY                          1.1      CN                         26.4
+BMW                                                                       561.8                 6     COMPANY                          1.0      DE                         98.3
+BYD                                                                       480.0                17     COMPANY                          0.9      CN                         34.2
+KIA                                                                       457.2                 9     COMPANY                          0.8      KR                         99.7
+PANASONIC                                                                 444.5                23     COMPANY                          0.8      JP                         91.8
+SIEMENS                                                                   406.0                21     COMPANY                          0.7      DE                        100.0
+GENERAL MOTORS                                                            371.2                 4     COMPANY                          0.7      US                        100.0
+NIO                                                                       347.0                28     COMPANY                          0.6      CN                         66.1
+STELLANTIS                                                                337.6                10     COMPANY                          0.6      FR                         99.3
+GEELY                                                                     298.0                44     COMPANY                          0.6      SE                         33.0
+DENSO                                                                     287.5                 5     COMPANY                          0.5      JP                         91.7
+RENAULT                                                                   278.8                 7     COMPANY                          0.5      FR                         99.7
+CHINA SOUTHERN POWER GRID                                                 276.0                85     COMPANY                          0.5      CN                          2.4
+NISSAN MOTOR                                                              275.7                 7     COMPANY                          0.5      JP                         93.7
+HUAWEI                                                                    222.7                 9     UNKNOWN                          0.4      CN                         75.5
+BAIC GROUP                                                                217.0                 8     COMPANY                          0.4     NaN                          0.0
+ABB                                                                       196.7                17     COMPANY                          0.4      CH                         97.3
+PHOENIX CONTACT                                                           182.5                 6     COMPANY                          0.3      DE                        100.0
+CATL                                                                      178.5                23     COMPANY                          0.3      CN                         84.9
+KAIST KOREA ADVANCED INSTITUTE OF SCIENCE AND TECHNOLOGY                  174.3                 2  UNIVERSITY                          0.3      KR                        100.0
+LG ENERGY SOLUTION                                                        168.8                11     COMPANY                          0.3      KR                        100.0
+YAZAKI                                                                    161.2                 2     COMPANY                          0.3      JP                         94.7
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step0/applicants_top30.csv
+
+Step 0 done. Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step0
+[02_clean] done in 17s
+
+====================================================================================================
+[10:11:00] landscape: src/landscape.py
+====================================================================================================
+Sector: EV Charging Systems | env: PROD | years 2000-2025 | family year: earliest_filing_year | application year: appln_filing_year | complete years up to 2022
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/volume_per_year.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/01_volume_per_year.png
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/volume_three_datings.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/02_volume_three_datings.png
+
+--- base year 2000 ---
+                                 count base year  count 2022  total growth (%)  CAGR (%)
+level       scope                                                                       
+application EV Charging Systems            214.0     15040.0            6928.0      21.3
+            all patents                1606011.0   3526192.0             119.6       3.6
+family      EV Charging Systems             78.0      8541.0           10850.0      23.8
+            all patents                 914405.0   2389326.0             161.3       4.5
+
+--- base year 2010 ---
+                                 count base year  count 2022  total growth (%)  CAGR (%)
+level       scope                                                                       
+application EV Charging Systems           3303.0     15040.0             355.3      13.5
+            all patents                2037607.0   3526192.0              73.1       4.7
+family      EV Charging Systems           1379.0      8541.0             519.4      16.4
+            all patents                1155701.0   2389326.0             106.7       6.2
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/growth_by_base_year.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/03_growth_vs_all_patents.png
+
+               scope       level        n  pct_share (%)  grant_rate (%)  mean_family_size
+        all patents      family 34639994          12.36           48.15              1.67
+EV Charging Systems      family    54274          21.32           54.44              2.13
+        all patents application 57047752           7.42           48.28              4.55
+EV Charging Systems application   107008           9.85           50.61              4.59
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/cpc_all_subclasses.csv
+
+ level     family  application
+subclass                     
+B60L        52.6         46.0
+H02J        12.8         15.0
+H01R         3.3          3.2
+G06Q         3.1          2.7
+H01M         2.6          3.8
+B60K         2.1          2.7
+H02M         1.8          2.3
+G01R         1.2          1.4
+Other       20.5         22.9
+Total      100.0        100.0
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/cpc_subclass_shares.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/04_cpc_mix_over_time.png
+
+ level                   family  application
+techn_sector                               
+Mechanical engineering    58.5         53.9
+Electrical engineering    34.8         39.4
+Instruments                4.4          4.7
+Other fields               1.6          1.5
+Chemistry                  0.8          0.5
+Total                    100.0        100.0
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/wipo_sector_shares.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/05_wipo_sectors.png
+
+ level                                    family  application
+techn_field                                                 
+Transport                                  56.0         51.4
+Electrical machinery, apparatus, energy    27.5         32.6
+IT methods for management                   3.7          3.2
+Control                                     2.2          2.2
+Measurement                                 2.1          2.4
+Handling                                    1.5          1.4
+Civil engineering                           1.4          1.2
+Computer technology                         1.4          1.2
+Other                                       4.3          4.4
+Total                                     100.0        100.0
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/wipo_field_shares.csv
+
+         applications (%)
+office                  
+CN                  32.9
+US                  16.7
+WO                   9.8
+EP                   8.3
+JP                   7.8
+DE                   7.6
+KR                   7.5
+CA                   1.2
+FR                   1.1
+GB                   0.8
+AU                   0.8
+TW                   0.7
+ES                   0.7
+BR                   0.5
+MX                   0.4
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/office_shares_top15.csv
+
+Share of the sector's applications filed at the IP5: 73.2%
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/office_shares.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/06_filing_offices_over_time.png
+
+ level    family          application         
+role  applicant inventor   applicant inventor
+ctry                                         
+DE         20.8     22.2        20.4     21.6
+KR         20.2     14.3        14.5     10.4
+JP         18.3     19.0        19.7     20.2
+US         17.8     19.0        20.0     20.6
+CN          7.5      8.2         6.6      6.9
+FR          3.8      4.2         4.6      4.9
+GB          1.4      1.7         1.8      2.1
+CH          1.3      0.9         1.6      1.1
+Other       9.0     10.5        10.9     12.2
+Total     100.0    100.0       100.0    100.0
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/country_shares.csv
+
+23,689 of 54,274 sector families (43.6%) have no applicant country
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/first_filing_office_shares.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/08_first_filing_office.png
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/country_shares_imputed.csv
+23,688 families without an applicant country take the country of their first filing office
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/07_applicant_countries_over_time.png
+Step 1 done. Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step1
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/08_concentration_annual.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/10_participation.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/11_inactivity_3y.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/12_subfield_growth.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/13_specialization_rta.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/16_additional_field_comparison.png
+Step 2: competition mapped; 12 firms to score in Steps 3-4 (client included).
+Current outputs are listed in step2_run_manifest.json; PEST runs next unless explicitly skipped.
+Local IEA evidence saved in /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/pest
+Political evidence: verified EU snapshot
+IEA market block: adoption/infrastructure proxies; survey evidence is integrated next.
+/opt/conda/lib/python3.12/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+Integrated PEST: financing, electricity prices and social time series saved locally.
+Exception ignored in: <function PatstatClient.__del__ at 0x7d85820d28e0>
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.12/site-packages/epo/tipdata/patstat/client.py", line 176, in __del__
+  File "/opt/conda/lib/python3.12/site-packages/epo/tipdata/patstat/client.py", line 173, in close_session
+  File "/opt/conda/lib/python3.12/site-packages/sqlalchemy/orm/scoping.py", line 261, in remove
+  File "/opt/conda/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2521, in close
+  File "/opt/conda/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2585, in _close_impl
+AttributeError: 'NoneType' object has no attribute 'ACTIVE'
+[landscape] done in 1100s
+
+====================================================================================================
+[10:29:20] 04_extract: src/04_present_score.py extract
+====================================================================================================
+Sector: EV Charging Systems | env: PROD | years 2000-2025 | family year: earliest_filing_year | application year: appln_filing_year | complete years up to 2022
+
+=== 1/4 Sector families: priority year and first publication ===
+54,274 families, priority years 2000-2022
+
+=== 2/4 Their applications: office, kind, granted ===
+114,716 applications (patents of invention)
+
+=== 3/4 Forward citations between families (TLS228) ===
+487,792 citing-cited pairs from 192,616 citing families
+
+=== 4/4 CPC subclasses of each family (TLS224), for the subclass x year check ===
+194,668 (family, CPC subclass) pairs
+
+Citations by first-publication year of the CITING family (the last full year is the limit):
+citing_year
+2020    41891
+2021    50531
+2022    53600
+2023    53580
+2024    38799
+2025    24585
+2026     8610
+config last_citation_year = 2023: change it if the last full year above differs.
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/window_check.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/01_window_check.png
+
+                families  families_with_a_grant_pct  national_applications_granted_pct  ep_applications_granted_pct  complete_citation_window_pct
+priority_year                                                                                                                                   
+2008                510                       66.1                               65.4                         58.8                          99.8
+2009                990                       63.9                               63.8                         59.0                         100.0
+2010               1379                       63.3                               64.7                         62.9                          99.9
+2011               1861                       68.9                               66.5                         61.9                          99.7
+2012               1531                       69.4                               68.1                         67.2                          99.5
+2013               1473                       69.7                               66.4                         62.3                          99.4
+2014               1353                       70.1                               66.7                         70.5                          99.3
+2015               1443                       68.3                               65.2                         66.1                          99.2
+2016               3209                       56.4                               59.2                         66.1                          99.8
+2017               5273                       45.2                               51.6                         58.7                          99.7
+2018               4425                       53.5                               53.8                         50.7                          99.3
+2019               5862                       57.3                               55.4                         43.6                          68.8
+2020               7210                       53.3                               48.7                         34.1                          35.5
+2021               8184                       52.8                               43.9                         26.4                           0.0
+2022               8541                       42.1                               31.8                         11.4                           0.0
+
+Suggested end of the window: 2015 (a starting point: decide by looking at the chart).
+
+Extract done. Look at outputs/step3/01_window_check.png, then choose the window.
+[04_extract] done in 174s
+
+====================================================================================================
+[10:32:14] 05_extract: src/05_future_score.py extract
+====================================================================================================
+Sector: EV Charging Systems | env: PROD | years 2000-2025 | family year: earliest_filing_year | application year: appln_filing_year | complete years up to 2022
+
+=== 1/6 Applications with filing and first-publication dates (TLS201) ===
+114,716 applications of 54,274 families
+
+=== 2/6 CPC codes of each application (TLS224) ===
+1,725,393 (application, CPC code) rows
+
+=== 3/6 Inventors and applicants of each application, families 2008-2022 (TLS207, TLS206) ===
+108,336 applications with people
+
+=== 4/6 Patents cited at publication, with the date of the citing publication (TLS211, TLS212; no EXA/OPP) ===
+1,149,335 (application, cited patent) pairs
+
+=== 5/6 Non-patent documents cited at publication ===
+100,621 (application, cited document) pairs
+
+=== 6/6 CPC subclasses of the cited patents (for originality) ===
+262,919 cited patents with a CPC code
+
+Extract done. Now run:  python src/05_future_score.py score
+[05_extract] done in 286s
+
+====================================================================================================
+[10:37:00] 04_score: src/04_present_score.py score
+====================================================================================================
+
+Window 2012-2019: 24,569 sector families; 4,535 of them owned by the 12 screened firms
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/present_score.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/robustness_ranks.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/robustness_correlations.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/family_indicators.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/02_present_score.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/03_leaderboard.png
+
+=== PRESENT SCORE · window 2012-2019 · method rrf ===
+volume in % of the sector's families; influence and success: 1 = average family of the same year; globalization: offices per family
+                     rank                role  families_in_window  volume  influence  success  globalization  score
+Toyota Motor            1  client (benchmark)                 741    3.02       1.17     1.56           3.50  84.87
+Hyundai Motor Group     2           candidate                 721    2.93       1.45     1.60           2.43  84.65
+Huawei                  3           candidate                  51    0.21       2.39     1.55           2.64  83.01
+Aulton                  4           candidate                 124    0.50       2.28     1.54           1.84  76.61
+Volkswagen Group        5           candidate                 829    3.37       1.25     1.08           2.23  75.19
+Honda Motor             6           candidate                 399    1.62       1.20     1.50           2.86  74.48
+Ford Motor              7           candidate                 493    2.01       0.95     1.03           2.96  72.49
+CATL                    8           candidate                  17    0.07       2.27     1.37           2.03  71.80
+State Grid (CN)         9           candidate                 567    2.31       1.31     0.94           1.04  66.75
+Geely                  10           candidate                  83    0.34       1.27     1.35           1.81  65.74
+China Southern Grid    11           candidate                  94    0.38       1.17     0.98           1.09  59.73
+Mercedes-Benz Group    12           candidate                 420    1.71       0.47     0.09           1.13  59.26
+
+Robustness: Spearman correlation of each alternative ranking with ours (1 = same order)
+equal                                                        0.99
+size first                                                   0.92
+impact first                                                 0.93
+without volume                                               0.92
+without influence                                            0.89
+without success                                              0.94
+without globalization                                        0.91
+ours, mean method                                            0.97
+strict: 5-year citations, raw grant share                    0.97
+influence: 5-year citations, CPC subclass x year             0.88
+influence: same priority year only (no office correction)    0.86
+influence without firm self-citations                        0.92
+success: same priority year and office                       0.89
+client left out of the ranking                               0.98
+no small-portfolio adjustment                                0.90
+reference pool: all 266 companies with >= 10 families        0.87
+
+Firms in the top 5 under EVERY weighting: TOYOTA MOTOR, HYUNDAI MOTOR
+
+Step 3 done. Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step3
+[04_score] done in 6s
+
+====================================================================================================
+[10:37:07] 05_score: src/05_future_score.py score
+====================================================================================================
+
+=== 1. Signals of every family at its first publication ===
+
+=== 2. Backtest: choose on (2013, 2015) test on (2016, 2020) ===
+  validation: learn on 2008-2012, compare on 2013-2015
+  training Logistic regression on 6,271 families (2008-2012, base) ...
+  training SVM on 6,271 families (2008-2012, base) ...
+  training Random forest on 6,271 families (2008-2012, base) ...
+  training Boosted trees on 6,271 families (2008-2012, base) ...
+  training Logistic regression on 6,271 families (2008-2012, with applicant signals) ...
+  training SVM on 6,271 families (2008-2012, with applicant signals) ...
+  training Random forest on 6,271 families (2008-2012, with applicant signals) ...
+  training Boosted trees on 6,271 families (2008-2012, with applicant signals) ...
+  signals chosen on validation: base (14 signals)
+  test: learn on 2008-2015, measure on 2016-2020 (nothing is chosen here)
+  training Logistic regression on 10,540 families (2008-2015) ...
+  training SVM on 10,540 families (2008-2015) ...
+  training Random forest on 10,540 families (2008-2015) ...
+  training Boosted trees on 10,540 families (2008-2015) ...
+  check: Boosted trees trained on 2008-2012 only ...
+
+=== 3. Retrain on 2008 - 2020 and score (2021, 2022) ===
+
+=== 4. From families to firms ===
+Firm-level checks on 28 firms: the 12 scored (client included) and 16 more from the Step 2 lists cut at 15 (config validation_pool_top_n).
+
+=== 5. Firm-level check of the ways of adding up (test years; diagnostic, nothing is chosen) ===
+  firm-level check of 'mean' on all 28 firms: Spearman 0.07; on 2000 random sets of 12 of them: -0.40 to 0.45 (5th-95th percentile): a check on as few firms as we score would be mostly noise
+
+=== 6. Toyota's gap (the Step 6 rule: technology areas where Toyota is thin and that grow faster than the sector) ===
+  gap areas: Battery swapping
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/future_score.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/backtest_metrics.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/validation_metrics.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/signal_set_choice.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/validation_metrics_with_applicant_signals.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/metrics_by_first_office.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/signal_weights.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/model_signal_importance.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/family_groups.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/winners_by_year.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/winners_by_comparison_group.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/drift_check.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/aggregations_newest.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/aggregation_choice.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/firm_backtest.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/firm_backtest_correlations.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/firm_check_subsets.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/client_gaps.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/client_specialisation.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/new_pairs_caught_on.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/newest_families_of_the_firms.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/01_groups_and_winners.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/02_backtest_precision_recall.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/03_signal_weights.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/04_future_score.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/05_quadrant_preview.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/06_toyota_gaps.png
+
+=== FAMILY GROUPS ===
+         first  last  families  outcome_known  winners_pct
+role                                                      
+history   2000  2007      1030            1.0        17.09
+train     2008  2015     10540            1.0        17.16
+test      2016  2020     25979            1.0        17.49
+newest    2021  2022     16725            0.0          NaN
+
+Winners by priority year (above the 80th percentile of citations within 3 years, compared with families of the same priority year and first patent office):
+               families  winners_pct
+priority_year                       
+2008                510        18.63
+2009                990        17.27
+2010               1379        17.11
+2011               1861        17.52
+2012               1531        16.00
+2013               1473        17.45
+2014               1353        17.37
+2015               1443        16.91
+2016               3209        17.42
+2017               5273        18.41
+2018               4425        16.66
+2019               5862        16.19
+2020               7210        18.40
+2021               8184          NaN
+2022               8541          NaN
+
+Average signals by group (are the newest families different from the past?):
+role                      train  test  newest
+n_inventors                2.61  2.98    3.50
+n_applicants               1.88  1.16    1.17
+academic                   0.07  0.10    0.08
+family_size_pub            1.31  1.25    1.24
+pct_pub                    0.38  0.14    0.14
+backward_pat               1.52  0.65    0.63
+backward_npl               0.04  0.02    0.02
+originality                0.72  0.75    0.77
+new_pair                   0.19  0.13    0.11
+new_pair_far               0.15  0.10    0.08
+n_groups                   3.82  3.14    3.11
+n_subclasses               2.38  2.26    2.23
+hot_subfield               0.48  0.53    0.57
+young_subfield             0.01  0.00    0.00
+applicant_track_record     0.50  0.50    0.51
+applicant_momentum         0.97  0.52    0.59
+applicant_prior_families   2.42  1.99    2.35
+
+=== VALIDATION on 2013-2015 (methods learned on 2008-2012): the choice is made here ===
+Signal sets compared (the applicant signals are kept only if they raise the best validation average precision by at least 0.005):
+                        signals best_method_on_validation  validation_average_precision  validation_roc_auc   used
+signal_set                                                                                                        
+base                         14             Boosted trees                         0.287               0.646   True
+with applicant signals       17             Boosted trees                         0.290               0.653  False
+Signals used: base (14 signals)
+
+                                                   kind  average_precision  roc_auc  precision_at_426  recall_at_426   lift
+Boosted trees                                     model              0.287    0.646             0.359          0.208  1.667
+Logistic regression                               model              0.272    0.632             0.326          0.189  1.579
+Recipe (weights learned on the earlier years)    recipe              0.268    0.619             0.317          0.183  1.555
+SVM                                               model              0.258    0.628             0.305          0.177  1.495
+Random forest                                     model              0.253    0.634             0.310          0.179  1.469
+Baseline: countries at first publication       baseline              0.229    0.561             0.277          0.160  1.326
+Baseline: applicant's past citation rank       baseline              0.218    0.571             0.244          0.141  1.266
+Baseline: winner rate of the first office      baseline              0.187    0.529             0.183          0.106  1.083
+Baseline: originality alone                    baseline              0.181    0.514             0.176          0.102  1.050
+Random ranking                                   random              0.172    0.500             0.172          0.100  1.000
+
+Best model on validation: Boosted trees.  Used for the future score: the boosted trees
+
+=== TEST on 2016-2020 (25,979 families, 17.5% winners; methods learned on 2008-2015) ===
+                                                                                            kind  average_precision  roc_auc  precision_at_2597  recall_at_2597   lift
+Logistic regression                                                                        model              0.252    0.605              0.295           0.168  1.439
+Boosted trees                                                                              model              0.251    0.617              0.297           0.170  1.434
+Check: boosted trees trained only on 2008-2012 (labels complete before the test years)     check              0.244    0.592              0.298           0.170  1.395
+SVM                                                                                        model              0.240    0.606              0.279           0.159  1.373
+Random forest                                                                              model              0.238    0.592              0.302           0.173  1.362
+Recipe (weights learned on the earlier years)                                             recipe              0.233    0.591              0.267           0.153  1.332
+Baseline: countries at first publication                                                baseline              0.219    0.538              0.267           0.153  1.254
+Baseline: applicant's past citation rank                                                baseline              0.218    0.564              0.252           0.144  1.249
+Baseline: originality alone                                                             baseline              0.182    0.506              0.209           0.120  1.039
+Random ranking                                                                            random              0.175    0.500              0.175           0.100  1.000
+Baseline: winner rate of the first office                                               baseline              0.175    0.506              0.181           0.104  1.000
+
+Inside each first patent office (test years; AUC 0.5 = no better than chance):
+              families  winners_pct  roc_auc  average_precision   lift  baseline_countries_roc_auc  baseline_countries_average_precision  beats_baseline
+first_office                                                                                                                                            
+CN               14521       17.953    0.614              0.248  1.380                       0.494                                 0.181            True
+DE                2811       15.048    0.719              0.309  2.055                       0.648                                 0.326           False
+KR                2777       16.889    0.716              0.345  2.045                       0.661                                 0.327            True
+US                2042       18.707    0.532              0.216  1.153                       0.475                                 0.177            True
+JP                1441       18.112    0.624              0.262  1.447                       0.622                                 0.266           False
+other             1075       17.209    0.692              0.325  1.887                       0.615                                 0.296            True
+EP                1056       16.288    0.669              0.323  1.980                       0.538                                 0.199            True
+WO                 256       17.188    0.594              0.216  1.257                       0.535                                 0.263           False
+
+Recipe weights (logistic regression on all labelled years, mean |SHAP|; negative signals get 0):
+                 coefficient  mean_abs_shap direction  recipe_weight
+n_inventors            0.227          0.159    raises          0.209
+family_size_pub        0.244          0.151    raises          0.199
+n_subclasses           0.187          0.139    raises          0.183
+pct_pub                0.133          0.108    raises          0.142
+n_groups               0.093          0.069    raises          0.090
+new_pair              -0.093          0.067    lowers          0.000
+originality           -0.083          0.060    lowers          0.000
+academic               0.091          0.051    raises          0.067
+backward_pat           0.067          0.042    raises          0.055
+n_applicants           0.071          0.040    raises          0.053
+hot_subfield          -0.028          0.025    lowers          0.000
+backward_npl           0.007          0.001    raises          0.001
+new_pair_far          -0.002          0.001    lowers          0.000
+young_subfield        -0.014          0.001    lowers          0.000
+
+What the boosted trees relies on (drop in average precision without each signal):
+         signal                        plain_name  drop_in_average_precision
+family_size_pub    countries at first publication                     0.0246
+    n_inventors             inventors in the team                     0.0176
+   n_subclasses technologies covered (subclasses)                     0.0132
+   n_applicants                     co-applicants                     0.0064
+       n_groups     technologies covered (groups)                     0.0048
+        pct_pub        international (PCT) filing                     0.0036
+   hot_subfield         in fast-growing subfields                     0.0030
+    originality    originality (varied prior art)                     0.0017
+
+=== HOW TO ADD UP EACH FIRM'S FAMILIES (check on 2016-2020, firms with >= 5 families) ===
+Spearman correlation with the share of the firm's families that REALLY became winners (1 = same order):
+                                             model  recipe
+number of families (baseline)                -0.26   -0.26
+mean                                          0.07   -0.16
+sum                                          -0.27   -0.30
+top_decile                                   -0.20   -0.18
+max                                          -0.08   -0.03
+top3                                         -0.14   -0.12
+average countries at publication (baseline)  -0.10   -0.10
+
+Size-free = |Spearman with the number of families| <= 0.5; 'used' was declared in the config before this check:
+            spearman_with_number_of_families  spearman_with_real_success  size_free   used
+mean                                    0.17                        0.07       True   True
+top_decile                              0.17                       -0.20       True  False
+top3                                    0.58                       -0.14      False  False
+max                                     0.47                       -0.08       True  False
+Used: mean = average of all its new families
+
+=== FUTURE SCORE · newest filings 2021-2022 · mean ===
+                     future_rank                role  newest_families  future_score  future_score_p05  future_score_p95  future_score_model  future_score_recipe  present_score  rank_if_mean  rank_if_top_decile  rank_if_top3  rank_if_max
+Hyundai Motor Group            1           candidate              296         118.0             116.1             119.8               118.0                104.3           84.6             1                   1             3            3
+Toyota Motor                   2  client (benchmark)              526         109.6             108.1             111.0               109.6                103.4           84.9             2                   3             2            2
+Ford Motor                     3           candidate              150         108.4             106.6             110.2               108.4                102.6           72.5             3                   4             6            7
+CATL                           4           candidate              171         108.3             104.6             111.5               108.3                158.9           71.8             4                   2             1            1
+State Grid (CN)                5           candidate              672         106.1             105.1             107.0               106.1                117.8           66.7             5                   5             8            9
+China Southern Grid            6           candidate              149         105.6             103.8             107.6               105.6                115.2           59.7             6                   6            10           11
+Geely                          7           candidate              190          99.2              97.6             100.7                99.2                 87.6           65.7             7                  10            12           12
+Huawei                         8           candidate              146          96.2              93.9              98.4                96.2                 91.2           83.0             8                   8             7            6
+Honda Motor                    9           candidate              179          94.2              91.9              96.4                94.2                102.5           74.5             9                   7             5            5
+Aulton                        10           candidate              329          87.2              86.0              88.3                87.2                 74.9           76.6            10                  12             9           10
+Volkswagen Group              11           candidate              263          87.0              85.0              89.1                87.0                 74.1           75.2            11                   9             4            4
+Mercedes-Benz Group           12           candidate              136          80.2              77.6              82.9                80.2                 67.4           59.3            12                  11            11            8
+* fewer than 3 newest families
+
+=== TOYOTA'S GAPS: what each firm's newest families bring ===
+                           newest_families_with_area  gap_families  share_in_client_gap  gap_quality  gap_contribution  share_of_gap         gap_areas  overlap_with_client
+firm                                                                                                                                                                       
+AULTON                                         329.0         317.0                 0.96        85.88            272.25          0.13  Battery swapping                 0.11
+CATL                                           171.0          87.0                 0.51        96.01             83.53          0.04  Battery swapping                 0.45
+CHINA SOUTHERN POWER GRID                      105.0           6.0                 0.06       101.67              6.10          0.00  Battery swapping                 0.62
+FORD MOTOR                                     150.0           4.0                 0.03       101.10              4.04          0.00  Battery swapping                 0.93
+GEELY                                          186.0          43.0                 0.23        96.54             41.51          0.02  Battery swapping                 0.77
+HONDA MOTOR                                    177.0          41.0                 0.23        87.57             35.90          0.02  Battery swapping                 0.78
+HUAWEI                                         146.0           5.0                 0.03       101.09              5.05          0.00  Battery swapping                 0.77
+HYUNDAI MOTOR                                  289.0          23.0                 0.08       108.81             25.03          0.01  Battery swapping                 0.86
+MERCEDES-BENZ GROUP                            136.0           6.0                 0.04        83.60              5.02          0.00  Battery swapping                 0.80
+STATE GRID (CN)                                405.0          32.0                 0.08       110.57             35.38          0.01  Battery swapping                 0.64
+TOYOTA MOTOR                                     NaN           NaN                  NaN          NaN               NaN           NaN               NaN                  NaN
+VOLKSWAGEN GROUP                               261.0          12.0                 0.05        74.63              8.96          0.00  Battery swapping                 0.85
+
+New technology combinations since 2016 that others reused most:
+     a      b  first_year  across_sections  families_using_it  first_family                                     first_applicant
+ G06N3 G06Q50        2017            False                192      58958325                                  NANTONG UNIVERSITY
+B60L53  G06N3        2016             True                182      57758888                      HONG KONG PRODUCTIVITY COUNCIL
+ G06N3 G06Q10        2017            False                178      58958325                                  NANTONG UNIVERSITY
+A62C37 B60L53        2017             True                138      60183264 MINGSEN INTELLIGENT FIRE FIGHTING EQUIPMENT JIANGSU
+ A62C3 A62C37        2017            False                130      60183264 MINGSEN INTELLIGENT FIRE FIGHTING EQUIPMENT JIANGSU
+A62C31 B60L53        2017             True                103      58910366                                                 NIO
+ A62C3 A62C31        2017            False                 88      58910366                                                 NIO
+A62C31 A62C37        2017            False                 70      61653427                            CHENGDU HANDU TECHNOLOGY
+B62D25 E05F15        2016             True                 68      60419582                                    VOLKSWAGEN GROUP
+B60L53  G08B7        2016             True                 56      62065046                                        TOYOTA MOTOR
+
+Step 4 done. Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step4
+[05_score] done in 58s
+
+====================================================================================================
+[10:38:05] 05_fairness: src/05_future_score.py fairness
+====================================================================================================
+
+=== 1. Signals, and the first patent office of every family ===
+Firm-level checks on 28 firms: the 12 scored (client included) and 16 more from the Step 2 lists cut at 15 (config validation_pool_top_n).
+
+=== 2. Backtest with the alternative rule (same priority year)  (model: Boosted trees) ===
+  training on 10,540 families ...
+
+=== 3. Retrain on 2008-2020 and score the newest families ===
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/winners_by_first_office.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/firm_first_office_mix.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/backtest_alternative_rule.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/firm_check_alternative_rule.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/fairness_compare.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/07_winners_by_office.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/08_fairness_scores.png
+
+=== WINNERS BY FIRST PATENT OFFICE (families 2008-2020) ===
+winners_same_year = compared with the same year only; winners_same_year_and_office = also the same office (close to, at most, 20% in every office by design)
+              families_labelled  median_citations_3y  winners_same_year_pct  winners_same_year_and_office_pct  share_of_2021_2022_families_pct
+first_office                                                                                                                                  
+CN                        15531                  2.0                   20.0                              18.0                             56.0
+US                         4122                  4.0                   36.7                              18.8                              8.5
+JP                         3466                  2.0                   17.6                              17.9                              5.7
+KR                         4051                  1.0                    7.9                              16.4                             10.6
+DE                         4613                  1.0                    5.4                              15.2                              7.5
+EP                         2152                  2.0                   19.3                              17.7                              4.9
+WO                          503                  1.0                    8.2                              16.3                              1.5
+other                      2081                  0.0                    7.4                              16.2                              5.4
+
+=== BACKTEST WITH THE ALTERNATIVE RULE: same priority year (2016-2020) ===
+                                              kind  average_precision  roc_auc  precision_at_2597  recall_at_2597   lift
+Boosted trees (alternative rule)             model              0.245    0.605              0.288           0.164  1.390
+Baseline: countries at first publication  baseline              0.197    0.522              0.236           0.134  1.120
+Baseline: originality alone               baseline              0.176    0.497              0.184           0.105  1.001
+Random ranking                              random              0.176    0.500              0.176           0.100  1.000
+
+Firm-level check, alternative rule (Spearman with the real share of winners; 'mean' is the one we use):
+number of families (baseline)   -0.33
+mean                             0.13
+sum                             -0.30
+top_decile                      -0.00
+max                             -0.05
+top3                            -0.11
+
+=== OFFICIAL (same priority year and first patent office) vs ALTERNATIVE (same priority year) FUTURE SCORE · mean · Spearman between the two rankings: 0.87 ===
+                     present_score  newest_families  future_score_official  future_score_alternative  rank_official  rank_alternative  rank_change group_official group_alternative  cn_share_of_newest_pct
+Hyundai Motor Group           84.6              296                  118.0                     118.1              1                 1            0         Leader            Leader                     1.4
+Toyota Motor                  84.9              526                  109.6                     104.6              2                 5           -3         client            client                     0.0
+Ford Motor                    72.5              150                  108.4                     113.1              3                 2            1      Visionary         Visionary                     0.0
+CATL                          71.8              171                  108.3                      98.8              4                 8           -4      Visionary      Niche player                    39.2
+State Grid (CN)               66.7              672                  106.1                     110.5              5                 3            2      Visionary         Visionary                    99.7
+China Southern Grid           59.7              149                  105.6                     108.3              6                 4            2      Visionary         Visionary                    99.3
+Geely                         65.7              190                   99.2                     102.9              7                 6            1   Niche player         Visionary                    68.9
+Huawei                        83.0              146                   96.2                      99.0              8                 7            1     Challenger        Challenger                    80.8
+Honda Motor                   74.5              179                   94.2                      90.6              9                 9            0     Challenger        Challenger                     4.5
+Aulton                        76.6              329                   87.2                      87.9             10                10            0     Challenger        Challenger                    95.4
+Volkswagen Group              75.2              263                   87.0                      85.3             11                11            0     Challenger        Challenger                     1.1
+Mercedes-Benz Group           59.3              136                   80.2                      80.8             12                12            0   Niche player      Niche player                    11.0
+
+Firms that change quadrant group: CATL (Visionary -> Niche player), Geely (Niche player -> Visionary)
+
+Fairness check done (official rule unchanged). Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness
+[05_fairness] done in 9s
+
+====================================================================================================
+[10:38:14] 06_quadrant: src/06_magic_quadrant.py
+====================================================================================================
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step5/magic_quadrant.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step5/group_by_version.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step5/01_magic_quadrant.png
+
+=== MAGIC QUADRANT · lines at the medians of the candidates: future 99.2, present 72.5 ===
+                            group                       move  present_score  future_score  newest_families  stability  borderline  buyable  share_in_client_gap  overlap_with_client
+Toyota Motor               client                                     84.87        109.62              526        NaN       False    False                  NaN                  NaN
+Hyundai Motor Group        Leader                   alliance          84.65        118.04              296       1.00       False    False                 0.08                 0.86
+Huawei                 Challenger                   alliance          83.01         96.23              146       1.00       False    False                 0.03                 0.77
+Honda Motor            Challenger                   alliance          74.48         94.18              179       0.71        True    False                 0.23                 0.78
+Aulton                 Challenger                   alliance          76.61         87.17              329       0.88       False     True                 0.96                 0.11
+Volkswagen Group       Challenger                   alliance          75.19         87.02              263       0.71        True    False                 0.05                 0.85
+Ford Motor              Visionary  alliance or joint venture          72.49        108.42              150       0.71        True    False                 0.03                 0.93
+CATL                    Visionary  alliance or joint venture          71.80        108.26              171       0.43        True    False                 0.51                 0.46
+State Grid (CN)         Visionary  alliance or joint venture          66.75        106.07              672       0.94       False    False                 0.08                 0.64
+China Southern Grid     Visionary  alliance or joint venture          59.73        105.64              149       1.00       False    False                 0.06                 0.62
+Geely                Niche player                    no move          65.74         99.18              190       0.67        True    False                 0.23                 0.78
+Mercedes-Benz Group  Niche player                    no move          59.26         80.17              136       1.00       False    False                 0.04                 0.80
+
+stability = share of the 51 versions (Step 3 alternative weightings x Step 4 official, recipe and same-year rule) in which the firm keeps its group
+share_in_client_gap = share of the firm's new inventions (distinct families) in Toyota's gap areas: thin there and growing faster than the sector (Step 4, the Step 6 rule)
+move = form of the deal suggested by the group: Visionary -> acquire if buyable, else alliance or JV; Leader, Challenger -> alliance; Niche player -> co-development if at least 50% of its new inventions fall in Toyota's gap
+
+Spearman correlation of the two axes (candidates with both scores): 0.15 (close to 1 would mean the future axis only repeats the present one)
+
+Firms per group: {'Challenger': 4, 'Visionary': 4, 'Niche player': 2, 'client': 1, 'Leader': 1}
+Borderline firms: Honda Motor, Volkswagen Group, Ford Motor, CATL, Geely
+
+Step 5 done. Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step5
+[06_quadrant] done in 2s
+
+====================================================================================================
+[10:38:15] 07_recommendation: src/07_recommendation.py
+====================================================================================================
+/home/jovyan/IM-26_PW_Group_09_code/src/07_recommendation.py:95: DtypeWarning: Columns (23,33) have mixed types. Specify dtype option on import or set low_memory=False.
+  return pd.read_csv(path, **kw)
+
+=== 1. Toyota's technologies, AS-IS (11 technology areas) ===
+                                          client_families_recent  position  specialisation  appropriability  relative_growth                stance          role
+area                                                                                                                                                            
+Charging stations and DC fast charging                       284      0.02            0.86             3.03             0.98      non-core generic  thin, slower
+Plugs, connectors and cables                                 260      0.02            0.90             2.99             0.97  non-core specialised  thin, slower
+Smart charging and grid control                              478      0.05            1.94             2.89             1.37                  core      strength
+Vehicle identification, data and payment                     396      0.07            2.38             2.68             1.11                  core      strength
+Battery swapping                                              67      0.02            0.56             2.50             2.38  non-core specialised  gap to close
+On-board chargers and converters                             146      0.04            1.51             3.15             0.87                  core      strength
+Wireless (inductive) charging                                167      0.05            1.77             2.90             0.59                  core      strength
+Station storage and renewables                               101      0.03            1.25             2.94             1.07                  core      strength
+Automatic connection and positioning                          82      0.03            1.25             2.81             0.91                  core      strength
+Charging methods (general)                                    81      0.04            1.51             3.06             0.58                  core      strength
+Vehicle-to-grid                                              157      0.11            3.88             2.83             1.22                  core      strength
+
+=== 2. Which firm fills the gap: Battery swapping ===
+                           newest_families_with_area  gap_families    fit  gap_quality  gap_contribution  share_of_gap  eligible  choice_rank         group  buyable  stability  present_score  future_score
+firm                                                                                                                                                                                                        
+AULTON                                           329           317  0.964       85.882           272.245         0.128      True          1.0    Challenger     True      0.882         76.607        87.165
+CATL                                             171            87  0.509       96.007            83.526         0.035      True          2.0     Visionary    False      0.431         71.804       108.259
+GEELY                                            186            43  0.231       96.536            41.511         0.017     False          NaN  Niche player    False      0.667         65.740        99.182
+HONDA MOTOR                                      177            41  0.232       87.569            35.903         0.017     False          NaN    Challenger    False      0.706         74.478        94.182
+STATE GRID (CN)                                  405            32  0.079      110.569            35.382         0.013     False          NaN     Visionary    False      0.941         66.746       106.070
+HYUNDAI MOTOR                                    289            23  0.080      108.810            25.026         0.009     False          NaN        Leader    False      1.000         84.650       118.040
+VOLKSWAGEN GROUP                                 261            12  0.046       74.630             8.956         0.005     False          NaN    Challenger    False      0.706         75.193        87.025
+CHINA SOUTHERN POWER GRID                        105             6  0.057      101.667             6.100         0.002     False          NaN     Visionary    False      1.000         59.727       105.637
+
+=== 3. Competences of the profiled firms: AULTON, CATL ===
+               core_area  rank_in_core_area   value  rarity imitability  organization                                                                            vrio_verdict            deal_form
+firm                                                                                                                                                                                              
+AULTON  Battery swapping                  1  partly     yes      partly        partly  competitive advantage, not proven sustained (partly: value, imitability, organization)  alliance (contract)
+CATL    Battery swapping                  5  partly  partly          no  not assessed                                                                     temporary advantage        joint venture
+
+=== 4. Recommendation ===
+Toyota should ally with (and take a minority stake in) Aulton, a Challenger that brings battery swapping technology (317 new families in 2021-2022, the largest holder of the area since 2018).
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/client_technology_map.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/candidate_fit.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/choice_sensitivity.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/target_profiles.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/01_client_map_as_is_to_be.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/02_candidate_fit.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/03_competences.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/04_overlap.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/05_deal_form.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/06_quadrant_recommendation.png
+text saved:   /home/jovyan/IM-26_PW_Group_09_code/outputs/step6/recommendation.md
+
+Step 6 done. Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step6
+[07_recommendation] done in 12s
+
+====================================================================================================
+[10:38:27] 08_results: src/08_results_summary.py
+====================================================================================================
+results summary saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/results_summary.md
+[08_results] done in 1s
+
+====================================================================================================
+[10:38:28] tests: -m unittest discover -s tests -v
+====================================================================================================
+test_known_country_families_cover_every_year (test_data_rules.BackwardOfficeTests.test_known_country_families_cover_every_year) ... ok
+test_only_ep_and_wo_references_are_counted (test_data_rules.BackwardOfficeTests.test_only_ep_and_wo_references_are_counted) ... ok
+test_earliest_filing_wins_and_national_beats_wo_on_the_same_day (test_data_rules.FirstFilingTests.test_earliest_filing_wins_and_national_beats_wo_on_the_same_day) ... ok
+test_imputation_uses_office_and_keeps_regional_offices_unknown (test_data_rules.FirstFilingTests.test_imputation_uses_office_and_keeps_regional_offices_unknown) ... ok
+test_empty_mapping_is_a_no_op (test_data_rules.FoldTests.test_empty_mapping_is_a_no_op) ... ok
+test_shared_family_counts_once_and_shares_add_up (test_data_rules.FoldTests.test_shared_family_counts_once_and_shares_add_up) ... ok
+test_without_share_column_drops_duplicates (test_data_rules.FoldTests.test_without_share_column_drops_duplicates) ... ok
+test_inventor_dropped_only_next_to_another_applicant (test_data_rules.InventorApplicantTests.test_inventor_dropped_only_next_to_another_applicant) ... ok
+test_no_inventor_column_keeps_everything (test_data_rules.InventorApplicantTests.test_no_inventor_column_keeps_everything) ... ok
+test_influence_without_self_citations (test_data_rules.SelfCitationTests.test_influence_without_self_citations) ... ok
+test_share (test_data_rules.SelfCitationTests.test_share) ... ok
+test_precision_by_block_with_wilson_interval (test_data_rules.ValidationReportTests.test_precision_by_block_with_wilson_interval) ... ok
+test_unlabelled_rows_are_refused (test_data_rules.ValidationReportTests.test_unlabelled_rows_are_refused) ... ok
+test_extract_and_score (test_future_score.EndToEndTests.test_extract_and_score) ... ok
+test_backward_citations_and_originality (test_future_score.SignalTests.test_backward_citations_and_originality) ... ok
+test_national_phase_entries_dated_with_the_pct_filing_date_do_not_count (test_future_score.SignalTests.test_national_phase_entries_dated_with_the_pct_filing_date_do_not_count) ... ok
+test_only_applications_filed_by_the_first_publication_count (test_future_score.SignalTests.test_only_applications_filed_by_the_first_publication_count) ... ok
+test_references_published_after_the_first_publication_are_dropped (test_future_score.SignalTests.test_references_published_after_the_first_publication_are_dropped) ... ok
+test_team_takes_the_largest_application_at_publication (test_future_score.SignalTests.test_team_takes_the_largest_application_at_publication) ... ok
+test_a_noisy_order_spreads_more_on_small_sets (test_future_score.SubsetSpreadTests.test_a_noisy_order_spreads_more_on_small_sets) ... ok
+test_perfect_order_stays_perfect_on_every_subset (test_future_score.SubsetSpreadTests.test_perfect_order_stays_perfect_on_every_subset) ... ok
+test_bootstrap_band_of_the_future_score (test_future_score.TargetAndScoreTests.test_bootstrap_band_of_the_future_score) ... ok
+test_choosing_a_size_free_way_of_adding_up (test_future_score.TargetAndScoreTests.test_choosing_a_size_free_way_of_adding_up) ... ok
+test_client_gap_is_the_step6_rule (test_future_score.TargetAndScoreTests.test_client_gap_is_the_step6_rule) ... ok
+test_client_overlap (test_future_score.TargetAndScoreTests.test_client_overlap) ... ok
+test_firm_aggregations_and_scale (test_future_score.TargetAndScoreTests.test_firm_aggregations_and_scale) ... ok
+test_firm_level_check_uses_the_real_share_of_winners (test_future_score.TargetAndScoreTests.test_firm_level_check_uses_the_real_share_of_winners) ... ok
+test_first_office_and_quadrant_groups (test_future_score.TargetAndScoreTests.test_first_office_and_quadrant_groups) ... ok
+test_precision_and_recall_at_k (test_future_score.TargetAndScoreTests.test_precision_and_recall_at_k) ... ok
+test_recipe_weights_keep_only_signals_that_raise_the_chance (test_future_score.TargetAndScoreTests.test_recipe_weights_keep_only_signals_that_raise_the_chance) ... ok
+test_target_counts_three_years_from_priority_and_marks_winners (test_future_score.TargetAndScoreTests.test_target_counts_three_years_from_priority_and_marks_winners) ... ok
+test_applicant_signals_use_earlier_families_and_earlier_citations_only (test_future_score.TechnologyTests.test_applicant_signals_use_earlier_families_and_earlier_citations_only) ... ok
+test_breadth_ignores_indexing_codes (test_future_score.TechnologyTests.test_breadth_ignores_indexing_codes) ... ok
+test_hot_and_young_subfields_use_only_earlier_years (test_future_score.TechnologyTests.test_hot_and_young_subfields_use_only_earlier_years) ... ok
+test_new_pairs_are_first_seen_in_the_familys_own_year (test_future_score.TechnologyTests.test_new_pairs_are_first_seen_in_the_familys_own_year) ... ok
+test_no_duplicates_when_the_pool_equals_the_scored_firms (test_future_score.ValidationPoolTests.test_no_duplicates_when_the_pool_equals_the_scored_firms) ... ok
+test_scored_first_then_the_wider_lists_folded_and_cut (test_future_score.ValidationPoolTests.test_scored_first_then_the_wider_lists_folded_and_cut) ... ok
+test_counts_use_complete_years_only (test_harmonise.TestFractionalCounting.test_counts_use_complete_years_only) ... ok
+test_same_firm_counts_once_per_family (test_harmonise.TestFractionalCounting.test_same_firm_counts_once_per_family) ... ok
+test_business_groups_only_when_switched_on (test_harmonise.TestGroupRules.test_business_groups_only_when_switched_on) ... ok
+test_joint_ventures_stay_separate (test_harmonise.TestGroupRules.test_joint_ventures_stay_separate) ... ok
+test_lookalike_names_are_not_merged (test_harmonise.TestGroupRules.test_lookalike_names_are_not_merged) ... ok
+test_majority_owned_subsidiaries (test_harmonise.TestGroupRules.test_majority_owned_subsidiaries) ... ok
+test_renamed_firms_and_ip_arms (test_harmonise.TestGroupRules.test_renamed_firms_and_ip_arms) ... ok
+test_spin_offs_follow_the_business (test_harmonise.TestGroupRules.test_spin_offs_follow_the_business) ... ok
+test_aulton_and_shanghai_dianba (test_harmonise.TestGroupRulesOnProdNames.test_aulton_and_shanghai_dianba) ... ok
+test_china_southern_power_grid (test_harmonise.TestGroupRulesOnProdNames.test_china_southern_power_grid) ... ok
+test_full_width_letters_and_east_asian_legal_forms (test_harmonise.TestGroupRulesOnProdNames.test_full_width_letters_and_east_asian_legal_forms) ... ok
+test_other_variants (test_harmonise.TestGroupRulesOnProdNames.test_other_variants) ... ok
+test_dotted_legal_forms (test_harmonise.TestLegalFormCleaning.test_dotted_legal_forms) ... ok
+test_other_alphabets_are_kept (test_harmonise.TestLegalFormCleaning.test_other_alphabets_are_kept) ... ok
+test_applicant_type_and_main_country (test_harmonise.TestLegalFormsAndGold.test_applicant_type_and_main_country) ... ok
+test_gold_standard_precision_recall (test_harmonise.TestLegalFormsAndGold.test_gold_standard_precision_recall) ... ok
+test_group_rules_still_work_after_method_a (test_harmonise.TestLegalFormsAndGold.test_group_rules_still_work_after_method_a) ... ok
+test_legal_form_examples (test_harmonise.TestLegalFormsAndGold.test_legal_form_examples) ... ok
+test_joint_ventures_stay_separate (test_harmonise.TestRulesFromTheHarmonisationCheck.test_joint_ventures_stay_separate) ... ok
+test_names_in_chinese (test_harmonise.TestRulesFromTheHarmonisationCheck.test_names_in_chinese) ... ok
+test_spellings_and_renames (test_harmonise.TestRulesFromTheHarmonisationCheck.test_spellings_and_renames) ... ok
+test_subsidiaries (test_harmonise.TestRulesFromTheHarmonisationCheck.test_subsidiaries) ... ok
+test_things_that_must_not_merge (test_harmonise.TestRulesFromTheHarmonisationCheck.test_things_that_must_not_merge) ... ok
+test_drops_truncated_years (test_helpers.TestCompleteYears.test_drops_truncated_years) ... ok
+test_keeps_top_n_on_complete_years_only (test_helpers.TestPoolOther.test_keeps_top_n_on_complete_years_only) ... ok
+test_last_complete_year (test_helpers.TestSettings.test_last_complete_year) ... ok
+test_every_year_sums_to_100 (test_helpers.TestShareOverTime.test_every_year_sums_to_100) ... ok
+test_columns_sum_to_100_and_other_is_last (test_helpers.TestShareTable.test_columns_sum_to_100_and_other_is_last) ... ok
+test_missing_component_is_not_zero (test_iea_local.IEADataTests.test_missing_component_is_not_zero) ... ok
+test_projection_never_enters_historical_panel (test_iea_local.IEADataTests.test_projection_never_enters_historical_panel) ... ok
+test_world_2025_uses_ev_total_once_and_disjoint_chargers (test_iea_local.IEADataTests.test_world_2025_uses_ev_total_once_and_disjoint_chargers) ... ok
+test_concentration_denominator_is_attributions (test_landscape.LandscapeIndicators.test_concentration_denominator_is_attributions) ... ok
+test_growth_zero_base_has_no_artificial_rate (test_landscape.LandscapeIndicators.test_growth_zero_base_has_no_artificial_rate) ... ok
+test_inactivity_has_no_invented_followup (test_landscape.LandscapeIndicators.test_inactivity_has_no_invented_followup) ... ok
+test_rta_denominator_includes_unowned_coded_family (test_landscape.LandscapeIndicators.test_rta_denominator_includes_unowned_coded_family) ... ok
+test_three_equal_owners_keep_one_family_credit (test_landscape.LandscapeIndicators.test_three_equal_owners_keep_one_family_credit) ... ok
+test_quadrant_on_the_real_numbers (test_magic_quadrant.EndToEndTests.test_quadrant_on_the_real_numbers) ... ok
+test_firms_without_a_present_score_are_not_placed (test_magic_quadrant.QuadrantTests.test_firms_without_a_present_score_are_not_placed) ... ok
+test_groups_at_the_medians_of_the_candidates (test_magic_quadrant.QuadrantTests.test_groups_at_the_medians_of_the_candidates) ... ok
+test_labels_do_not_overlap_when_there_is_room (test_magic_quadrant.QuadrantTests.test_labels_do_not_overlap_when_there_is_room) ... ok
+test_moves_by_group (test_magic_quadrant.QuadrantTests.test_moves_by_group) ... ok
+test_readings_for_the_client (test_magic_quadrant.QuadrantTests.test_readings_for_the_client) ... ok
+test_stability_counts_the_versions_that_keep_the_group (test_magic_quadrant.QuadrantTests.test_stability_counts_the_versions_that_keep_the_group) ... ok
+test_eurostat_ignores_wrong_A1_dimensions (test_pest_extended.ExtendedPESTTests.test_eurostat_ignores_wrong_A1_dimensions) ... /opt/conda/lib/python3.12/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+ok
+test_mixed_company_and_unknown_are_not_dropped (test_pest_extended.ExtendedPESTTests.test_mixed_company_and_unknown_are_not_dropped) ... ok
+test_social_series_and_populations (test_pest_extended.ExtendedPESTTests.test_social_series_and_populations) ... ok
+test_tracker_total_and_absence (test_pest_extended.ExtendedPESTTests.test_tracker_total_and_absence) ... ok
+test_step1_handoff_and_complete_step2_preserve_the_step1_universe (test_pipeline.ProjectFlowTests.test_step1_handoff_and_complete_step2_preserve_the_step1_universe) ... Sector: EV Charging Systems | env: PROD | years 2000-2025 | family year: earliest_filing_year | application year: appln_filing_year | complete years up to 2022
+/opt/conda/lib/python3.12/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+ok
+test_extract_and_score (test_present_score.EndToEndTests.test_extract_and_score) ... ok
+test_ep_only_success_needs_enough_applications (test_present_score.IndicatorTests.test_ep_only_success_needs_enough_applications) ... ok
+test_forward_citations_drop_self_citations_and_late_citations (test_present_score.IndicatorTests.test_forward_citations_drop_self_citations_and_late_citations) ... ok
+test_german_application_ignored_when_the_family_has_an_ep_application (test_present_score.IndicatorTests.test_german_application_ignored_when_the_family_has_an_ep_application) ... ok
+test_incomplete_citation_window_is_missing_not_zero (test_present_score.IndicatorTests.test_incomplete_citation_window_is_missing_not_zero) ... ok
+test_influence_within_cpc_subclass_and_year (test_present_score.IndicatorTests.test_influence_within_cpc_subclass_and_year) ... ok
+test_links_use_full_counting_inside_the_window (test_present_score.IndicatorTests.test_links_use_full_counting_inside_the_window) ... ok
+test_mean_method_is_100_for_the_average_firm (test_present_score.IndicatorTests.test_mean_method_is_100_for_the_average_firm) ... ok
+test_national_members_exclude_pct_requests_and_ep_translations (test_present_score.IndicatorTests.test_national_members_exclude_pct_requests_and_ep_translations) ... ok
+test_normalisation_by_priority_year (test_present_score.IndicatorTests.test_normalisation_by_priority_year) ... ok
+test_robustness_includes_every_scheme (test_present_score.IndicatorTests.test_robustness_includes_every_scheme) ... ok
+test_rrf_by_hand (test_present_score.IndicatorTests.test_rrf_by_hand) ... ok
+test_shared_portfolio_flags_kia_and_hyundai (test_present_score.IndicatorTests.test_shared_portfolio_flags_kia_and_hyundai) ... ok
+test_small_portfolios_are_pulled_toward_the_average (test_present_score.IndicatorTests.test_small_portfolios_are_pulled_toward_the_average) ... ok
+test_success_and_globalization (test_present_score.IndicatorTests.test_success_and_globalization) ... ok
+test_success_counts_each_office_once (test_present_score.IndicatorTests.test_success_counts_each_office_once) ... ok
+test_volume_is_a_share_of_all_window_families (test_present_score.IndicatorTests.test_volume_is_a_share_of_all_window_families) ... ok
+test_window_check_table (test_present_score.IndicatorTests.test_window_check_table) ... ok
+test_window_suggestion_stops_before_the_drop (test_present_score.IndicatorTests.test_window_suggestion_stops_before_the_drop) ... ok
+test_a_new_code_gets_no_invented_growth_rate (test_step2_rules.Step2RuleTests.test_a_new_code_gets_no_invented_growth_rate) ... ok
+test_empty_rta_keeps_schema (test_step2_rules.Step2RuleTests.test_empty_rta_keeps_schema) ... ok
+test_folded_firm_is_merged_before_the_screen (test_step2_rules.Step2RuleTests.test_folded_firm_is_merged_before_the_screen) ... ok
+test_relative_growth_uses_entire_sector (test_step2_rules.Step2RuleTests.test_relative_growth_uses_entire_sector) ... ok
+test_rta_coverage_and_unowned_sector_families (test_step2_rules.Step2RuleTests.test_rta_coverage_and_unowned_sector_families) ... ok
+test_screen_two_lists_and_the_client (test_step2_rules.Step2RuleTests.test_screen_two_lists_and_the_client) ... ok
+test_unequal_periods_and_zero_base_actor (test_step2_rules.Step2RuleTests.test_unequal_periods_and_zero_base_actor) ... ok
+test_codes_are_mapped_to_areas_and_unmapped_sector_codes_are_reported (test_step6.AreaTests.test_codes_are_mapped_to_areas_and_unmapped_sector_codes_are_reported) ... ok
+test_concentration_and_rank_in_an_area (test_step6.AreaTests.test_concentration_and_rank_in_an_area) ... ok
+test_granted_offices_leave_out_pct_requests_and_ep_translations (test_step6.AreaTests.test_granted_offices_leave_out_pct_requests_and_ep_translations) ... ok
+test_growth_relative_to_the_sector (test_step6.AreaTests.test_growth_relative_to_the_sector) ... ok
+test_rank_in_an_area_breaks_ties_by_name (test_step6.AreaTests.test_rank_in_an_area_breaks_ties_by_name) ... ok
+test_specialisation_and_position (test_step6.AreaTests.test_specialisation_and_position) ... ok
+test_the_config_maps_every_sector_code_exactly_once (test_step6.AreaTests.test_the_config_maps_every_sector_code_exactly_once) ... ok
+test_fit_quality_and_the_choice (test_step6.ChooseTests.test_fit_quality_and_the_choice) ... ok
+test_role_in_the_as_is_to_be_plan (test_step6.ChooseTests.test_role_in_the_as_is_to_be_plan) ... ok
+test_stance_core_specialised_generic (test_step6.ChooseTests.test_stance_core_specialised_generic) ... ok
+test_to_be_adds_the_target_to_the_client (test_step6.ChooseTests.test_to_be_adds_the_target_to_the_client) ... ok
+test_step6_on_an_invented_sector (test_step6.EndToEndTests.test_step6_on_an_invented_sector) ... /tmp/team09-step6-4_zrrju8/project/src/07_recommendation.py:485: UserWarning: Attempt to set non-positive ylim on a log-scaled axis will be ignored.
+  ax.set_ylim(ys.min() / 1.6, ys.max() * 1.9)
+ok
+test_overlap_and_the_integration_paradox (test_step6.ExplainTests.test_overlap_and_the_integration_paradox) ... ok
+test_persistence_family_share_and_citation_share (test_step6.ExplainTests.test_persistence_family_share_and_citation_share) ... ok
+test_vrio_from_patents (test_step6.ExplainTests.test_vrio_from_patents) ... ok
+test_vrio_verdict_chain (test_step6.ExplainTests.test_vrio_verdict_chain) ... ok
+test_yaml_yes_and_no_are_read_as_answers (test_step6.ExplainTests.test_yaml_yes_and_no_are_read_as_answers) ... ok
+test_an_alliance_with_a_minority_stake_is_an_equity_alliance (test_step6.RecommendTests.test_an_alliance_with_a_minority_stake_is_an_equity_alliance) ... ok
+test_core_is_owned_specialised_is_shared_generic_is_bought (test_step6.RecommendTests.test_core_is_owned_specialised_is_shared_generic_is_bought) ... ok
+test_the_recommendation_sentence (test_step6.RecommendTests.test_the_recommendation_sentence) ... ok
+
+----------------------------------------------------------------------
+Ran 131 tests in 47.137s
+
+OK
+[tests] done in 49s

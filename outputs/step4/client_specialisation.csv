@@ -1,0 +1,12 @@
+area,client_specialisation,relative_growth,gap_to_close
+Charging stations and DC fast charging,0.863,0.98,False
+"Plugs, connectors and cables",0.902,0.973,False
+Smart charging and grid control,1.945,1.368,False
+"Vehicle identification, data and payment",2.376,1.112,False
+Battery swapping,0.563,2.383,True
+On-board chargers and converters,1.514,0.868,False
+Wireless (inductive) charging,1.765,0.59,False
+Station storage and renewables,1.251,1.069,False
+Automatic connection and positioning,1.255,0.907,False
+Charging methods (general),1.507,0.582,False
+Vehicle-to-grid,3.878,1.22,False

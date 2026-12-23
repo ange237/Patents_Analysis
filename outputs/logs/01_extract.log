@@ -1,0 +1,15 @@
+Sector: EV Charging Systems | env: PROD | years 2000-2025 | family year: earliest_filing_year | application year: appln_filing_year | complete years up to 2022
+
+=== 1. Sector size (all years, before the time window) ===
+                                                                families
+CPC or keywords                                                    89109
+after excluding B63/B64 (all) and F03D (keyword-only families)     86329
+excluded                                                            2780
+CPC block (B60L 53, B60L 55/00)                                    78335
+keyword block                                                      17419
+found by keywords only (after exclusion)                           10749
+without a patent of invention (utility models only)                 5770
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step0/sector_size.csv
+
+=== 2. Validation sample: skipped (reviewed samples are not bundled in the submitted archive) ===
+Extraction done. Run python src/02_clean.py next.

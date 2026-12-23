@@ -1,0 +1,46 @@
+
+Window 2012-2019: 24,569 sector families; 4,535 of them owned by the 12 screened firms
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/present_score.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/robustness_ranks.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/robustness_correlations.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/family_indicators.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/02_present_score.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step3/03_leaderboard.png
+
+=== PRESENT SCORE · window 2012-2019 · method rrf ===
+volume in % of the sector's families; influence and success: 1 = average family of the same year; globalization: offices per family
+                     rank                role  families_in_window  volume  influence  success  globalization  score
+Toyota Motor            1  client (benchmark)                 741    3.02       1.17     1.56           3.50  84.87
+Hyundai Motor Group     2           candidate                 721    2.93       1.45     1.60           2.43  84.65
+Huawei                  3           candidate                  51    0.21       2.39     1.55           2.64  83.01
+Aulton                  4           candidate                 124    0.50       2.28     1.54           1.84  76.61
+Volkswagen Group        5           candidate                 829    3.37       1.25     1.08           2.23  75.19
+Honda Motor             6           candidate                 399    1.62       1.20     1.50           2.86  74.48
+Ford Motor              7           candidate                 493    2.01       0.95     1.03           2.96  72.49
+CATL                    8           candidate                  17    0.07       2.27     1.37           2.03  71.80
+State Grid (CN)         9           candidate                 567    2.31       1.31     0.94           1.04  66.75
+Geely                  10           candidate                  83    0.34       1.27     1.35           1.81  65.74
+China Southern Grid    11           candidate                  94    0.38       1.17     0.98           1.09  59.73
+Mercedes-Benz Group    12           candidate                 420    1.71       0.47     0.09           1.13  59.26
+
+Robustness: Spearman correlation of each alternative ranking with ours (1 = same order)
+equal                                                        0.99
+size first                                                   0.92
+impact first                                                 0.93
+without volume                                               0.92
+without influence                                            0.89
+without success                                              0.94
+without globalization                                        0.91
+ours, mean method                                            0.97
+strict: 5-year citations, raw grant share                    0.97
+influence: 5-year citations, CPC subclass x year             0.88
+influence: same priority year only (no office correction)    0.86
+influence without firm self-citations                        0.92
+success: same priority year and office                       0.89
+client left out of the ranking                               0.98
+no small-portfolio adjustment                                0.90
+reference pool: all 266 companies with >= 10 families        0.87
+
+Firms in the top 5 under EVERY weighting: TOYOTA MOTOR, HYUNDAI MOTOR
+
+Step 3 done. Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step3

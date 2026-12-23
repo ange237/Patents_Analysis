@@ -1,0 +1,25 @@
+{
+  "environment": "PROD",
+  "run_utc": "20261213T202945451029Z",
+  "years": [
+    2000,
+    2025
+  ],
+  "seed": 42,
+  "cpc_families_sampled": 500,
+  "eligible_english_abstracts": 472,
+  "proposed_phrases": 10,
+  "alternative_phrases": 16,
+  "vehicle_context_terms": [
+    "electric vehicle",
+    "electric car",
+    "electric bus",
+    "electric truck",
+    "plug-in hybrid",
+    "plug in hybrid",
+    "EV",
+    "EVs",
+    "BEV",
+    "PHEV"
+  ]
+}

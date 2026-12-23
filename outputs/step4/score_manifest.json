@@ -1,0 +1,261 @@
+{
+  "created_utc": "2026-12-19T09:38:05.195426+00:00",
+  "environment": "PROD",
+  "config": {
+    "firms_file": "outputs/step3/present_score.csv",
+    "client": "TOYOTA MOTOR",
+    "history_years": [
+      2000,
+      2007
+    ],
+    "train_years": [
+      2008,
+      2015
+    ],
+    "validation_years": [
+      2013,
+      2015
+    ],
+    "test_years": [
+      2016,
+      2020
+    ],
+    "newest_years": [
+      2021,
+      2022
+    ],
+    "horizon": 3,
+    "last_citation_year": 2023,
+    "top_share": 0.2,
+    "winner_comparison": "year_and_office",
+    "max_publication_lag_days": 183,
+    "features": [
+      "n_inventors",
+      "n_applicants",
+      "academic",
+      "family_size_pub",
+      "pct_pub",
+      "backward_pat",
+      "backward_npl",
+      "originality",
+      "new_pair",
+      "new_pair_far",
+      "n_groups",
+      "n_subclasses",
+      "hot_subfield",
+      "young_subfield"
+    ],
+    "backward_citation_offices": [
+      "EP",
+      "WO"
+    ],
+    "hot_subfields": {
+      "prefixes": [
+        "B60L53/",
+        "B60L55/"
+      ],
+      "period": 3,
+      "min_base": 10,
+      "young_within": 3
+    },
+    "applicant_signals": [
+      "applicant_track_record",
+      "applicant_momentum",
+      "applicant_prior_families"
+    ],
+    "applicant_window": 5,
+    "applicant_period": 3,
+    "choose_signals": "auto",
+    "min_gain": 0.005,
+    "svm_max_train": 15000,
+    "random_state": 0,
+    "choose": "auto",
+    "aggregation": "mean",
+    "aggregation_candidates": [
+      "mean",
+      "top_decile",
+      "top3",
+      "max"
+    ],
+    "size_free_limit": 0.5,
+    "min_test_families": 5,
+    "validation_pool_top_n": 15,
+    "subset_draws": 2000,
+    "min_newest_families": 3,
+    "bootstrap_draws": 1000,
+    "fairness_offices": [
+      "CN",
+      "US",
+      "JP",
+      "KR",
+      "DE",
+      "EP",
+      "WO"
+    ]
+  },
+  "python": "3.12.11",
+  "scikit_learn": "1.7.1",
+  "boosted_trees": "scikit-learn HistGradientBoostingClassifier",
+  "winner": "model",
+  "best_model": "Boosted trees",
+  "aggregation_used": "mean",
+  "signal_set": "base",
+  "features_used": [
+    "n_inventors",
+    "n_applicants",
+    "academic",
+    "family_size_pub",
+    "pct_pub",
+    "backward_pat",
+    "backward_npl",
+    "originality",
+    "new_pair",
+    "new_pair_far",
+    "n_groups",
+    "n_subclasses",
+    "hot_subfield",
+    "young_subfield"
+  ],
+  "client_gap_areas": [
+    "Battery swapping"
+  ],
+  "signal_set_validation_ap": {
+    "base": 0.2874,
+    "with applicant signals": 0.2902
+  },
+  "chosen_on": "validation years 2013-2015",
+  "winner_comparison": "year_and_office",
+  "validation_average_precision": {
+    "Boosted trees": 0.2874,
+    "Logistic regression": 0.2722,
+    "Recipe (weights learned on the earlier years)": 0.2681,
+    "SVM": 0.2577,
+    "Random forest": 0.2533,
+    "Baseline: countries at first publication": 0.2285,
+    "Baseline: applicant's past citation rank": 0.2183,
+    "Baseline: winner rate of the first office": 0.1866,
+    "Baseline: originality alone": 0.181,
+    "Random ranking": 0.1724
+  },
+  "test_average_precision": {
+    "Logistic regression": 0.2516,
+    "Boosted trees": 0.2508,
+    "Check: boosted trees trained only on 2008-2012 (labels complete before the test years)": 0.2439,
+    "SVM": 0.2402,
+    "Random forest": 0.2381,
+    "Recipe (weights learned on the earlier years)": 0.2329,
+    "Baseline: countries at first publication": 0.2193,
+    "Baseline: applicant's past citation rank": 0.2185,
+    "Baseline: originality alone": 0.1817,
+    "Random ranking": 0.1749,
+    "Baseline: winner rate of the first office": 0.1749
+  },
+  "test_auc_within_first_office": {
+    "CN": 0.614,
+    "DE": 0.719,
+    "KR": 0.716,
+    "US": 0.532,
+    "JP": 0.624,
+    "other": 0.692,
+    "EP": 0.669,
+    "WO": 0.594
+  },
+  "last_check_on_newest_years": {},
+  "aggregation_choice": {
+    "spearman_with_number_of_families": {
+      "mean": 0.174,
+      "top_decile": 0.168,
+      "top3": 0.578,
+      "max": 0.466
+    },
+    "spearman_with_real_success": {
+      "mean": 0.067,
+      "top_decile": -0.203,
+      "top3": -0.144,
+      "max": -0.083
+    },
+    "size_free": {
+      "mean": true,
+      "top_decile": true,
+      "top3": false,
+      "max": true
+    },
+    "used": {
+      "mean": true,
+      "top_decile": false,
+      "top3": false,
+      "max": false
+    },
+    "meaning": {
+      "mean": "average of all its new families",
+      "top_decile": "share of its new families in the sector's top 10%",
+      "top3": "average of its 3 best new families",
+      "max": "its single best new family"
+    }
+  },
+  "firm_level_spearman": {
+    "model": {
+      "number of families (baseline)": -0.264,
+      "mean": 0.067,
+      "sum": -0.273,
+      "top_decile": -0.203,
+      "max": -0.083,
+      "top3": -0.144,
+      "average countries at publication (baseline)": -0.096
+    },
+    "recipe": {
+      "number of families (baseline)": -0.264,
+      "mean": -0.16,
+      "sum": -0.296,
+      "top_decile": -0.181,
+      "max": -0.029,
+      "top3": -0.122,
+      "average countries at publication (baseline)": -0.096
+    }
+  },
+  "firm_level_check_firms": [
+    "TOYOTA MOTOR",
+    "HYUNDAI MOTOR",
+    "HUAWEI",
+    "AULTON",
+    "VOLKSWAGEN GROUP",
+    "HONDA MOTOR",
+    "FORD MOTOR",
+    "CATL",
+    "STATE GRID (CN)",
+    "GEELY",
+    "CHINA SOUTHERN POWER GRID",
+    "MERCEDES-BENZ GROUP",
+    "ROBERT BOSCH",
+    "BMW",
+    "NIO",
+    "BYD",
+    "STELLANTIS",
+    "BOZHON PRECISION INDUSTRY TECHNOLOGY",
+    "DONGFENG MOTOR",
+    "SIEMENS",
+    "PANASONIC",
+    "NISSAN MOTOR",
+    "RENAULT",
+    "DENSO",
+    "MAHLE INTERNATIONAL",
+    "CHINA FAW",
+    "SUNGROW POWER SUPPLY",
+    "RIVIAN"
+  ],
+  "firm_level_check_on_small_sets": {
+    "firms_checked": 28,
+    "set_size": 12,
+    "draws": 2000,
+    "spearman_all_firms": 0.067,
+    "p05": -0.399,
+    "median": 0.077,
+    "p95": 0.455
+  },
+  "inputs": {
+    "step4_extract": "2026-12-19T09:36:59.755788+00:00",
+    "step3_extract": "2026-12-19T09:32:13.669178+00:00",
+    "sector_family_applicants_sha256": "226700140522ef5de5bdca7889068a82d1e660c1b4d38819148c8517f53f813f",
+    "firms_file_sha256": "5f948038a9464ef46ade97763745265666a6a2062fae1ec74d5d9b2591ed0b24"
+  }
+}

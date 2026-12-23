@@ -1,0 +1,13 @@
+firm,newest_families_with_area,gap_families,share_in_client_gap,gap_quality,gap_contribution,share_of_gap,gap_areas,overlap_with_client
+AULTON,329.0,317.0,0.964,85.883,272.248,0.128,Battery swapping,0.113
+CATL,171.0,87.0,0.509,96.008,83.527,0.035,Battery swapping,0.455
+CHINA SOUTHERN POWER GRID,105.0,6.0,0.057,101.668,6.1,0.002,Battery swapping,0.62
+FORD MOTOR,150.0,4.0,0.027,101.105,4.044,0.002,Battery swapping,0.931
+GEELY,186.0,43.0,0.231,96.536,41.511,0.017,Battery swapping,0.775
+HONDA MOTOR,177.0,41.0,0.232,87.569,35.903,0.017,Battery swapping,0.781
+HUAWEI,146.0,5.0,0.034,101.086,5.054,0.002,Battery swapping,0.77
+HYUNDAI MOTOR,289.0,23.0,0.08,108.81,25.026,0.009,Battery swapping,0.859
+MERCEDES-BENZ GROUP,136.0,6.0,0.044,83.597,5.016,0.002,Battery swapping,0.804
+STATE GRID (CN),405.0,32.0,0.079,110.569,35.382,0.013,Battery swapping,0.645
+TOYOTA MOTOR,,,,,,,,
+VOLKSWAGEN GROUP,261.0,12.0,0.046,74.627,8.955,0.005,Battery swapping,0.847

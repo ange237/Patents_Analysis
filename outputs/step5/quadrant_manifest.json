@@ -1,0 +1,57 @@
+{
+  "created_utc": "2026-12-19T09:38:15.760685+00:00",
+  "config": {
+    "present_file": "outputs/step3/present_score.csv",
+    "present_alternatives_file": "outputs/step3/robustness_ranks.csv",
+    "future_file": "outputs/step4/future_score.csv",
+    "future_alternative_file": "outputs/step4/fairness/fairness_compare.csv",
+    "gaps_file": "outputs/step4/client_gaps.csv",
+    "client": "TOYOTA MOTOR",
+    "bubble": "newest_families",
+    "stable_share": 0.75,
+    "acquirable": [
+      "AULTON"
+    ],
+    "gap_share_for_codevelopment": 0.5
+  },
+  "medians": {
+    "future": 99.18,
+    "present": 72.49
+  },
+  "future_only": [],
+  "versions": {
+    "present": [
+      "ours",
+      "equal",
+      "size first",
+      "impact first",
+      "without volume",
+      "without influence",
+      "without success",
+      "without globalization",
+      "ours, mean method",
+      "strict: 5-year citations, raw grant share",
+      "influence: 5-year citations, CPC subclass x year",
+      "influence: same priority year only (no office correction)",
+      "influence without firm self-citations",
+      "success: same priority year and office",
+      "client left out of the ranking",
+      "no small-portfolio adjustment",
+      "reference pool: all 266 companies with >= 10 families"
+    ],
+    "future": [
+      "official",
+      "recipe",
+      "same-year rule"
+    ]
+  },
+  "pairs": 51,
+  "groups": {
+    "Challenger": 4,
+    "Visionary": 4,
+    "Niche player": 2,
+    "client": 1,
+    "Leader": 1
+  },
+  "spearman_present_vs_future": 0.145
+}

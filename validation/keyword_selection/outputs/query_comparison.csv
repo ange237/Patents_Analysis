@@ -1,0 +1,4 @@
+query,families,gain_over_cpc
+CPC alone,72972,0
+CPC + proposed phrases,78520,5548
+CPC + all candidates,83108,10136

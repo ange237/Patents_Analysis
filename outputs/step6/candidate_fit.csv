@@ -1,0 +1,12 @@
+firm,newest_families_with_area,gap_families,fit,gap_quality,gap_contribution,share_of_gap,eligible,choice_rank,group,buyable,stability,present_score,future_score
+AULTON,329,317,0.9635,85.8818,272.2451,0.1283,True,1.0,Challenger,True,0.882,76.607,87.165
+CATL,171,87,0.5088,96.0071,83.5262,0.0352,True,2.0,Visionary,False,0.431,71.804,108.259
+GEELY,186,43,0.2312,96.5365,41.5107,0.0174,False,,Niche player,False,0.667,65.74,99.182
+HONDA MOTOR,177,41,0.2316,87.5693,35.9034,0.0166,False,,Challenger,False,0.706,74.478,94.182
+STATE GRID (CN),405,32,0.079,110.569,35.3821,0.013,False,,Visionary,False,0.941,66.746,106.07
+HYUNDAI MOTOR,289,23,0.0796,108.8103,25.0264,0.0093,False,,Leader,False,1.0,84.65,118.04
+VOLKSWAGEN GROUP,261,12,0.046,74.6295,8.9555,0.0049,False,,Challenger,False,0.706,75.193,87.025
+CHINA SOUTHERN POWER GRID,105,6,0.0571,101.6667,6.1,0.0024,False,,Visionary,False,1.0,59.727,105.637
+HUAWEI,146,5,0.0342,101.0854,5.0543,0.002,False,,Challenger,False,1.0,83.013,96.232
+MERCEDES-BENZ GROUP,136,6,0.0441,83.5991,5.0159,0.0024,False,,Niche player,False,1.0,59.255,80.167
+FORD MOTOR,150,4,0.0267,101.1074,4.0443,0.0016,False,,Visionary,False,0.706,72.489,108.419

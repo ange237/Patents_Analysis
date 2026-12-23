@@ -1,0 +1,12 @@
+,kind,average_precision,roc_auc,precision_at_2597,recall_at_2597,lift
+Logistic regression,model,0.2516,0.605,0.2946,0.1684,1.4389
+Boosted trees,model,0.2508,0.6171,0.2969,0.1697,1.434
+Check: boosted trees trained only on 2008-2012 (labels complete before the test years),check,0.2439,0.5922,0.298,0.1704,1.3947
+SVM,model,0.2402,0.6058,0.2788,0.1594,1.3734
+Random forest,model,0.2381,0.5919,0.3023,0.1728,1.3617
+Recipe (weights learned on the earlier years),recipe,0.2329,0.5912,0.2672,0.1528,1.3317
+Baseline: countries at first publication,baseline,0.2193,0.538,0.2668,0.1525,1.2541
+Baseline: applicant's past citation rank,baseline,0.2185,0.5644,0.2518,0.144,1.2493
+Baseline: originality alone,baseline,0.1817,0.5057,0.2091,0.1195,1.0392
+Random ranking,random,0.1749,0.5,0.1749,0.1,1.0
+Baseline: winner rate of the first office,baseline,0.1749,0.5063,0.1814,0.1037,0.9999

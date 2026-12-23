@@ -1,0 +1,27 @@
+phrase,topic,group,requires_vehicle_context,sample_abstracts_with_literal_phrase,families_matching,families_inside_cpc,families_outside_cpc,comparison,decision_families,decision_keep_drop_or_pending,reason
+electric vehicle charging,infrastructure,proposed,False,28,10038,5236,4802,lost if removed,4398,keep,"The main infrastructure phrase accounts for 4,398 families that the other proposed phrases and CPC would miss."
+EV charging station,infrastructure,proposed,False,0,174,126,48,lost if removed,32,keep,The abbreviated infrastructure wording contributes 32 families beyond CPC and the other proposed phrases.
+vehicle charging system,equipment,proposed,False,7,1787,1181,606,lost if removed,285,keep,This system-level description contributes 285 families beyond CPC and the other proposed phrases.
+electric vehicle charger,equipment,proposed,False,5,1188,765,423,lost if removed,338,keep,The equipment noun contributes 338 families beyond CPC and the other proposed phrases.
+wireless vehicle charging,wireless,proposed,False,0,23,23,0,lost if removed,0,drop,All 23 matching families are already in the CPC baseline. Removing the phrase costs zero families.
+inductive vehicle charging,wireless,proposed,False,0,23,22,1,lost if removed,0,drop,"Of 23 matching families, 22 are in CPC and the remaining family matches another proposed phrase. Removing this wording costs zero families."
+fast charging electric vehicle,fast charging,proposed,False,0,9,8,1,lost if removed,1,keep,Retain for the current search to preserve its one exclusive family. The wording has a small observed contribution.
+vehicle-to-grid,grid interaction,proposed,False,0,95,72,23,lost if removed,22,keep,The hyphenated phrase contributes 22 families beyond CPC and the other proposed phrases. The search preserves punctuation.
+V2G charging,grid interaction,proposed,False,3,148,82,66,lost if removed,62,keep,The abbreviated phrase contributes 62 families beyond CPC and the other proposed phrases.
+battery swapping electric vehicle,battery exchange,proposed,False,0,4,1,3,lost if removed,2,keep,The exact wording contributes two exclusive families even with B60L 53/80 included. Keep for this run and review the broader swapping terms separately.
+electric vehicle supply equipment,infrastructure,alternative,False,3,514,459,55,gained if added,49,pending,Adds 49 families. Check whether the charging equipment is the subject of these patents or is mentioned as background.
+EVSE,infrastructure,alternative,False,2,1113,523,590,gained if added,578,pending,Adds 578 families. Inspect the acronym in context because the search also matches it within longer strings.
+charging an electric vehicle,infrastructure,alternative,False,5,1656,1227,429,gained if added,322,pending,Adds 322 families. Check whether the phrase describes the claimed charging method or only its use case.
+charging station,infrastructure,alternative,True,41,5857,3037,2820,gained if added,1237,pending,"Adds 1,237 families with vehicle context. Prioritise review of whether the station serves road vehicles."
+charging pile,infrastructure,alternative,True,96,6102,3380,2722,gained if added,1524,pending,"Adds 1,524 families with vehicle context and occurs literally in 96 sampled abstracts. Prioritise the additional families for relevance review."
+charge point,infrastructure,alternative,True,1,72,49,23,gained if added,17,pending,Adds 17 families with vehicle context. Check whether the text describes a physical EV charging point.
+on-board charger,equipment,alternative,True,3,200,141,59,gained if added,55,pending,Adds 55 families with vehicle context. Check whether the charger serves the traction battery.
+charging connector,equipment,alternative,True,13,689,477,212,gained if added,158,pending,Adds 158 families with vehicle context. Check whether the connector is part of the vehicle charging interface.
+wireless charging,wireless,alternative,True,18,1624,1129,495,gained if added,471,pending,Adds 471 families with vehicle context. Prioritise review to distinguish traction-battery charging from charging devices inside vehicles.
+inductive charging,wireless,alternative,True,2,146,120,26,gained if added,23,pending,Adds 23 families with vehicle context. Inspect the target of wireless power transfer before adopting the broader wording.
+DC fast charging,fast charging,alternative,True,0,29,22,7,gained if added,4,pending,Adds four families with vehicle context. Review all four to establish whether the alternative contributes relevant fast-charging inventions.
+vehicle to grid,grid interaction,alternative,False,1,63,48,15,gained if added,13,pending,Adds 13 families. Review the unhyphenated matches for vehicle energy export to the grid.
+V2G,grid interaction,alternative,False,8,985,433,552,gained if added,420,pending,Adds 420 families. Check the meaning of the unguarded substring and whether vehicle-to-grid operation is central to the patent.
+bidirectional charging,grid interaction,alternative,True,2,162,110,52,gained if added,39,pending,Adds 39 families with vehicle context. Verify that energy exchange involves a road vehicle.
+battery swapping,battery exchange,alternative,True,1,192,132,60,gained if added,42,pending,Adds 42 families with vehicle context. Check whether the exchanged component is a vehicle propulsion battery.
+battery exchange,battery exchange,alternative,True,1,163,104,59,gained if added,58,pending,Adds 58 families with vehicle context. Check whether the exchange concerns a vehicle propulsion battery and falls within the project scope.

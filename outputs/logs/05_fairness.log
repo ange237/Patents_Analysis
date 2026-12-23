@@ -1,0 +1,62 @@
+
+=== 1. Signals, and the first patent office of every family ===
+Firm-level checks on 28 firms: the 12 scored (client included) and 16 more from the Step 2 lists cut at 15 (config validation_pool_top_n).
+
+=== 2. Backtest with the alternative rule (same priority year)  (model: Boosted trees) ===
+  training on 10,540 families ...
+
+=== 3. Retrain on 2008-2020 and score the newest families ===
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/winners_by_first_office.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/firm_first_office_mix.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/backtest_alternative_rule.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/firm_check_alternative_rule.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/fairness_compare.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/07_winners_by_office.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness/08_fairness_scores.png
+
+=== WINNERS BY FIRST PATENT OFFICE (families 2008-2020) ===
+winners_same_year = compared with the same year only; winners_same_year_and_office = also the same office (close to, at most, 20% in every office by design)
+              families_labelled  median_citations_3y  winners_same_year_pct  winners_same_year_and_office_pct  share_of_2021_2022_families_pct
+first_office                                                                                                                                  
+CN                        15531                  2.0                   20.0                              18.0                             56.0
+US                         4122                  4.0                   36.7                              18.8                              8.5
+JP                         3466                  2.0                   17.6                              17.9                              5.7
+KR                         4051                  1.0                    7.9                              16.4                             10.6
+DE                         4613                  1.0                    5.4                              15.2                              7.5
+EP                         2152                  2.0                   19.3                              17.7                              4.9
+WO                          503                  1.0                    8.2                              16.3                              1.5
+other                      2081                  0.0                    7.4                              16.2                              5.4
+
+=== BACKTEST WITH THE ALTERNATIVE RULE: same priority year (2016-2020) ===
+                                              kind  average_precision  roc_auc  precision_at_2597  recall_at_2597   lift
+Boosted trees (alternative rule)             model              0.245    0.605              0.288           0.164  1.390
+Baseline: countries at first publication  baseline              0.197    0.522              0.236           0.134  1.120
+Baseline: originality alone               baseline              0.176    0.497              0.184           0.105  1.001
+Random ranking                              random              0.176    0.500              0.176           0.100  1.000
+
+Firm-level check, alternative rule (Spearman with the real share of winners; 'mean' is the one we use):
+number of families (baseline)   -0.33
+mean                             0.13
+sum                             -0.30
+top_decile                      -0.00
+max                             -0.05
+top3                            -0.11
+
+=== OFFICIAL (same priority year and first patent office) vs ALTERNATIVE (same priority year) FUTURE SCORE · mean · Spearman between the two rankings: 0.87 ===
+                     present_score  newest_families  future_score_official  future_score_alternative  rank_official  rank_alternative  rank_change group_official group_alternative  cn_share_of_newest_pct
+Hyundai Motor Group           84.6              296                  118.0                     118.1              1                 1            0         Leader            Leader                     1.4
+Toyota Motor                  84.9              526                  109.6                     104.6              2                 5           -3         client            client                     0.0
+Ford Motor                    72.5              150                  108.4                     113.1              3                 2            1      Visionary         Visionary                     0.0
+CATL                          71.8              171                  108.3                      98.8              4                 8           -4      Visionary      Niche player                    39.2
+State Grid (CN)               66.7              672                  106.1                     110.5              5                 3            2      Visionary         Visionary                    99.7
+China Southern Grid           59.7              149                  105.6                     108.3              6                 4            2      Visionary         Visionary                    99.3
+Geely                         65.7              190                   99.2                     102.9              7                 6            1   Niche player         Visionary                    68.9
+Huawei                        83.0              146                   96.2                      99.0              8                 7            1     Challenger        Challenger                    80.8
+Honda Motor                   74.5              179                   94.2                      90.6              9                 9            0     Challenger        Challenger                     4.5
+Aulton                        76.6              329                   87.2                      87.9             10                10            0     Challenger        Challenger                    95.4
+Volkswagen Group              75.2              263                   87.0                      85.3             11                11            0     Challenger        Challenger                     1.1
+Mercedes-Benz Group           59.3              136                   80.2                      80.8             12                12            0   Niche player      Niche player                    11.0
+
+Firms that change quadrant group: CATL (Visionary -> Niche player), Geely (Niche player -> Visionary)
+
+Fairness check done (official rule unchanged). Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step4/fairness

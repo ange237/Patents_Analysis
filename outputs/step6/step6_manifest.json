@@ -1,0 +1,115 @@
+{
+  "created_utc": "2026-12-19T09:38:27.399070+00:00",
+  "config_sha256": "3138b004bf55d1f71c4e2f9205c816c62fc853d8a93afea27d79b3f69829f064",
+  "client": "TOYOTA MOTOR",
+  "gap_areas": [
+    "Battery swapping"
+  ],
+  "pick": "AULTON",
+  "sentence": "Toyota should ally with (and take a minority stake in) Aulton, a Challenger that brings battery swapping technology (317 new families in 2021-2022, the largest holder of the area since 2018).",
+  "deal": "equity alliance (alliance contract + minority stake)",
+  "deal_form": "alliance (contract)",
+  "deal_complement": "corporate venturing (minority stake)",
+  "profiled": [
+    "AULTON",
+    "CATL"
+  ],
+  "eligible": [
+    "AULTON",
+    "CATL"
+  ],
+  "quality_signal": "p_model",
+  "inputs": {
+    "step3_extract": "2026-12-19T09:32:13.669178+00:00",
+    "step4_extract": "2026-12-19T09:36:59.755788+00:00",
+    "sector_family_applicants_sha256": "226700140522ef5de5bdca7889068a82d1e660c1b4d38819148c8517f53f813f",
+    "quadrant_sha256": "41583f0f821433ea3f42c2e76ad0df63fa9a4bddfea8b40d4b70f066c3b0c9ac",
+    "future_score_sha256": "8761c74b54fa1a1f287dc95edd2ae05333b56bded7db83fb2cbaffbac3bdebed"
+  },
+  "choice_sensitivity": [
+    {
+      "rule": "fit >= 50%",
+      "ranked_by": "gap contribution",
+      "pick": "AULTON",
+      "firms_compared": 2,
+      "basis": "size"
+    },
+    {
+      "rule": "fit >= 40%",
+      "ranked_by": "gap contribution",
+      "pick": "AULTON",
+      "firms_compared": 2,
+      "basis": "size"
+    },
+    {
+      "rule": "fit >= 60%",
+      "ranked_by": "gap contribution",
+      "pick": "AULTON",
+      "firms_compared": 1,
+      "basis": "size"
+    },
+    {
+      "rule": "fit >= 50%",
+      "ranked_by": "gap quality only",
+      "pick": "CATL",
+      "firms_compared": 2,
+      "basis": "quality"
+    },
+    {
+      "rule": "fit >= 40%",
+      "ranked_by": "gap quality only",
+      "pick": "CATL",
+      "firms_compared": 2,
+      "basis": "quality"
+    },
+    {
+      "rule": "fit >= 60%",
+      "ranked_by": "gap quality only",
+      "pick": "AULTON",
+      "firms_compared": 1,
+      "basis": "quality"
+    },
+    {
+      "rule": "fit >= 50%",
+      "ranked_by": "gap families only",
+      "pick": "AULTON",
+      "firms_compared": 2,
+      "basis": "size"
+    },
+    {
+      "rule": "fit >= 50%",
+      "ranked_by": "share of the gap",
+      "pick": "AULTON",
+      "firms_compared": 2,
+      "basis": "size"
+    },
+    {
+      "rule": "no fit threshold (at least 10 gap families)",
+      "ranked_by": "gap quality only",
+      "pick": "STATE GRID (CN)",
+      "firms_compared": 7,
+      "basis": "quality"
+    },
+    {
+      "rule": "no fit threshold",
+      "ranked_by": "gap contribution",
+      "pick": "AULTON",
+      "firms_compared": 11,
+      "basis": "size"
+    },
+    {
+      "rule": "looser gap (areas growing at least 95% as fast as the sector), fit >= 50%",
+      "ranked_by": "gap contribution",
+      "pick": "AULTON",
+      "firms_compared": 9,
+      "basis": "looser gap"
+    },
+    {
+      "rule": "looser gap (areas growing at least 95% as fast as the sector), fit >= 50%",
+      "ranked_by": "gap quality only",
+      "pick": "HYUNDAI MOTOR",
+      "firms_compared": 9,
+      "basis": "looser gap"
+    }
+  ]
+}

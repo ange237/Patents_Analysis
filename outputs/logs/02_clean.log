@@ -1,0 +1,68 @@
+Inventor-applicants left out (family has another applicant): 15,293 rows
+
+=== 3. Applicant name harmonisation ===
+146,189 family-applicant rows, 78,396 families | business groups merged: False
+name_version  rows_with_name (%)  distinct_names  top10_share (%)
+ person_name               100.0           22038             10.0
+    psn_name               100.0           20208             12.4
+    han_name               100.0           21538              9.6
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step0/applicant_name_versions.csv
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step0/applicant_name_merges.csv
+1,403 PSN names merged into 55 groups (check applicant_name_merges.csv by eye)
+20 joint ventures kept separate:
+  BEIJING FOTON DAIMLER AUTOMOTIVE COMPANY
+  BEIJING HYUNDAI MOTOR COMPANY
+  BYD TOYOTA ELECTRIC VEHICLE TECHNOLOGY CO., LTD.
+  DONGFENG MOTOR CO., LTD. DONGFENG NISSAN MOTOR COMPANY
+  DONGFENG MOTOR CO., LTD. DONGFENG NISSAN PASSENGER CAR CO., LTD.
+  DONGFENG NISSAN MOTOR CO., LTD.
+  DONGFENG PEUGEOT CITROEN AUTOMOBILE COMPANY
+  FAW TOYOTA MOTOR CO., LTD.
+  FAW-VOLKSWAGEN AUTOMOTIVE CO., LTD.
+  FAW-VOLKSWAGEN AUTOMOTIVE CO., LTD. FOSHAN BRANCH
+  FAW-VOLKSWAGEN AUTOMOTIVE COMPANY
+  GAC NIO NEW ENERGY AUTOMOTIVE TECHNOLOGY COMPANY
+  GAC TOYOTA MOTOR COMPANY
+  GAC WEILAI NEW ENERGY VEHICLE TECHNOLOGY COMPANY
+  GUANGQI HONDA AUTOMOBILE COMPANY
+  JIANGSU YUEDA KIA MOTORS CO., LTD.
+  SAIC GENERAL MOTORS CORPORATION
+  SAIC GM WULING AUTOMOBILE CO., LTD.
+  SAIC VOLKSWAGEN AUTOMOTIVE COMPANY
+  SAIC-GM-WULING AUTOMOBILE COMPANY
+Version metadata unavailable for epo-tipdata; check TIP with pip show.
+                                                          families (fractional)  PSN names merged        type  share of named families (%) country  country_family_coverage_pct
+applicant                                                                                                                                                                      
+TOYOTA MOTOR                                                             1824.1                22     COMPANY                          3.4      JP                         93.1
+VOLKSWAGEN GROUP                                                         1321.9                30     COMPANY                          2.4      DE                         99.4
+STATE GRID (CN)                                                          1207.1               725     COMPANY                          2.2      CN                          2.0
+FORD MOTOR                                                                767.8                 6     COMPANY                          1.4      US                         99.9
+HONDA MOTOR                                                               758.4                10     COMPANY                          1.4      JP                         93.5
+HYUNDAI MOTOR                                                             744.5                 6     COMPANY                          1.4      KR                         99.1
+MERCEDES-BENZ GROUP                                                       697.6                 9     COMPANY                          1.3      DE                         92.4
+ROBERT BOSCH                                                              596.2                12     COMPANY                          1.1      DE                         99.4
+AULTON                                                                    591.2                21     COMPANY                          1.1      CN                         26.4
+BMW                                                                       561.8                 6     COMPANY                          1.0      DE                         98.3
+BYD                                                                       480.0                17     COMPANY                          0.9      CN                         34.2
+KIA                                                                       457.2                 9     COMPANY                          0.8      KR                         99.7
+PANASONIC                                                                 444.5                23     COMPANY                          0.8      JP                         91.8
+SIEMENS                                                                   406.0                21     COMPANY                          0.7      DE                        100.0
+GENERAL MOTORS                                                            371.2                 4     COMPANY                          0.7      US                        100.0
+NIO                                                                       347.0                28     COMPANY                          0.6      CN                         66.1
+STELLANTIS                                                                337.6                10     COMPANY                          0.6      FR                         99.3
+GEELY                                                                     298.0                44     COMPANY                          0.6      SE                         33.0
+DENSO                                                                     287.5                 5     COMPANY                          0.5      JP                         91.7
+RENAULT                                                                   278.8                 7     COMPANY                          0.5      FR                         99.7
+CHINA SOUTHERN POWER GRID                                                 276.0                85     COMPANY                          0.5      CN                          2.4
+NISSAN MOTOR                                                              275.7                 7     COMPANY                          0.5      JP                         93.7
+HUAWEI                                                                    222.7                 9     UNKNOWN                          0.4      CN                         75.5
+BAIC GROUP                                                                217.0                 8     COMPANY                          0.4     NaN                          0.0
+ABB                                                                       196.7                17     COMPANY                          0.4      CH                         97.3
+PHOENIX CONTACT                                                           182.5                 6     COMPANY                          0.3      DE                        100.0
+CATL                                                                      178.5                23     COMPANY                          0.3      CN                         84.9
+KAIST KOREA ADVANCED INSTITUTE OF SCIENCE AND TECHNOLOGY                  174.3                 2  UNIVERSITY                          0.3      KR                        100.0
+LG ENERGY SOLUTION                                                        168.8                11     COMPANY                          0.3      KR                        100.0
+YAZAKI                                                                    161.2                 2     COMPANY                          0.3      JP                         94.7
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step0/applicants_top30.csv
+
+Step 0 done. Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step0

@@ -1,0 +1,109 @@
+# Team 09 · EV Charging Systems · client: Toyota
+# All project settings in one place.
+
+# ---------------------------------------------------------------- environment
+environment: PROD          # develop on TEST, switch to PROD for the final numbers
+output_dir: outputs        # step0/ and step1/ subfolders are created inside
+
+# ---------------------------------------------------------------- sector definition (Step 0)
+sector:
+  name: EV Charging Systems
+  cpc_prefixes:            # B60L53 = charging of EVs; B60L 55/00 = vehicle-to-grid
+    - "B60L53/"
+    - "B60L 55/00"
+  keywords:                # searched in titles and abstracts, case-insensitive
+    - electric vehicle charging
+    - EV charging station
+    - vehicle charging system
+    - electric vehicle charger
+    - wireless vehicle charging
+    - inductive vehicle charging
+    - fast charging electric vehicle
+    - vehicle-to-grid
+    - V2G charging
+    - battery swapping electric vehicle
+  exclude_cpc_prefixes:    # other vehicle types, out of the client's scope: always dropped (hand check of the query)
+    - B63                  # ships
+    - B64                  # aircraft and drones (B64U), e.g. drone charging pads classified in B60L 53
+  exclude_cpc_prefixes_keyword_only:   # dropped only when the family was found by the KEYWORDS alone:
+    - F03D                 # wind turbines (a B60L 53 charging station with a wind generator stays in)
+
+# ---------------------------------------------------------------- time window
+years:
+  min: 2000
+  max: 2025
+family_time_column: earliest_filing_year   # family level: earliest priority year (PW rule)
+appln_time_column: appln_filing_year       # application level: the application's own filing year
+truncated_years:                           # last years still incomplete in PATSTAT
+  appln_filing_year: 3
+  earliest_filing_year: 3
+  earliest_publn_year: 1
+
+# ---------------------------------------------------------------- counting rules
+ipr_type: PI                               # patents of invention only (no utility models)
+ip5_offices: [EP, US, CN, JP, KR]
+extra_offices_shown: [DE]                  # DE is the 6th largest office in this sector
+top_n: 8                                   # categories shown; the rest is "Other"
+growth_base_years: [2000, 2010]            # 2010 is the headline base (2000 base is too small)
+
+# ---------------------------------------------------------------- applicant names (Step 0 cleaning)
+applicants:
+  use_business_groups: false               # false = majority-ownership rule; true = Hyundai-Kia and Toyota-Denso as one group
+  drop_inventor_applicants: true           # US pre-AIA inventors listed as applicants: left out when the family has
+                                           # another applicant (harmonise.drop_inventor_applicants)
+  top_n: 30
+
+
+# Step 2 parameters (competitive landscape).
+# The 2013 period below is a subfield comparison period, not the headline CAGR base.
+step2:
+  split_year: 2015
+  window: 3
+  past_period: [2013, 2017]
+  recent_period: [2018, 2022]
+  min_growth_base: 10
+  min_rta_families: 5
+  min_rta_portfolio: 10
+  subfield_cpc_prefixes: ["B60L53/", "B60L55/00"]
+  run_sdg_analysis: false
+  sdg_batch_size: 500
+  comparison_base_year: 2010
+  # Step 2 comparison with other energy-technology fields (context for the sector's growth).
+  comparison_sectors:
+    Photovoltaic energy: ["H02S", "Y02E10/5"]
+    Wind energy: ["F03D", "Y02E10/7"]
+
+  # Step 2 evidence (PEST) and screening parameters.
+  iea_workbook: "data/external/EV data by country 2026.xlsx"
+  iea_regions: [World, China, Europe, USA, Japan]
+  run_exploratory_appendix: false
+  run_additional_field_comparison: true
+  min_coded_coverage_pct: 50
+
+  # Which firms are scored in Steps 3-4 (outputs/step2/q4_player_screening.csv). Two lists, one per axis of
+  # the Magic Quadrant, fixed BEFORE any score is computed; no firm is added or removed by hand.
+  # Eligible for both lists: a COMPANY name with >= min_screen_recent_families families in recent_period,
+  # filing in >= min_recent_active_years of those years and in the last three of them.
+  #   present weight: the screen_top_n firms with the most families in the Step 3 window,
+  #     with at least screen_min_window_families of them;
+  #   emerging: the screen_top_n firms with the largest gain in sector share from
+  #     past_period to recent_period, specialised (RTA >= 1) in a subfield that grows faster than the sector.
+  # The client takes no place on either list: it is added once, as the benchmark.
+  # The firms scored as one (present_score.fold_into: Kia into Hyundai Motor Group) are folded BEFORE the lists are
+  # drawn, so a folded firm takes no place of its own. A firm on both lists is scored once. The firm-level check of
+  # Step 4 runs on the lists cut at 15 (future_score.validation_pool_top_n).
+  min_screen_recent_families: 10
+  min_recent_active_years: 2
+  screen_top_n: 6
+  screen_present_window: [2012, 2019]    # must equal present_score.window (Step 3 stops otherwise)
+  screen_min_window_families: 10
+  screen_sensitivity_n: [5, 6, 10, 15]   # q4_screening_sensitivity.csv: who would be scored with other list sizes
+  client: TOYOTA MOTOR
+
+  spending_json: "data/external/iea_spending/policies.json"
+  spending_categories: "data/external/iea_spending/categories.json"
+  electricity_workbook: "data/external/Eurostat_nrg_pc_205.xlsx"
+  electricity_band: IC
+  electricity_tax: "Excluding VAT and other recoverable taxes and levies"
+  electricity_geographies: [Germany, France, Italy, Spain, Netherlands]
+  social_csv: "data/external/social/social_pest_observations.csv"

@@ -1,0 +1,138 @@
+Sector: EV Charging Systems | env: PROD | years 2000-2025 | family year: earliest_filing_year | application year: appln_filing_year | complete years up to 2022
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/volume_per_year.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/01_volume_per_year.png
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/volume_three_datings.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/02_volume_three_datings.png
+
+--- base year 2000 ---
+                                 count base year  count 2022  total growth (%)  CAGR (%)
+level       scope                                                                       
+application EV Charging Systems            214.0     15040.0            6928.0      21.3
+            all patents                1606011.0   3526192.0             119.6       3.6
+family      EV Charging Systems             78.0      8541.0           10850.0      23.8
+            all patents                 914405.0   2389326.0             161.3       4.5
+
+--- base year 2010 ---
+                                 count base year  count 2022  total growth (%)  CAGR (%)
+level       scope                                                                       
+application EV Charging Systems           3303.0     15040.0             355.3      13.5
+            all patents                2037607.0   3526192.0              73.1       4.7
+family      EV Charging Systems           1379.0      8541.0             519.4      16.4
+            all patents                1155701.0   2389326.0             106.7       6.2
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/growth_by_base_year.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/03_growth_vs_all_patents.png
+
+               scope       level        n  pct_share (%)  grant_rate (%)  mean_family_size
+        all patents      family 34639994          12.36           48.15              1.67
+EV Charging Systems      family    54274          21.32           54.44              2.13
+        all patents application 57047752           7.42           48.28              4.55
+EV Charging Systems application   107008           9.85           50.61              4.59
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/cpc_all_subclasses.csv
+
+ level     family  application
+subclass                     
+B60L        52.6         46.0
+H02J        12.8         15.0
+H01R         3.3          3.2
+G06Q         3.1          2.7
+H01M         2.6          3.8
+B60K         2.1          2.7
+H02M         1.8          2.3
+G01R         1.2          1.4
+Other       20.5         22.9
+Total      100.0        100.0
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/cpc_subclass_shares.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/04_cpc_mix_over_time.png
+
+ level                   family  application
+techn_sector                               
+Mechanical engineering    58.5         53.9
+Electrical engineering    34.8         39.4
+Instruments                4.4          4.7
+Other fields               1.6          1.5
+Chemistry                  0.8          0.5
+Total                    100.0        100.0
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/wipo_sector_shares.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/05_wipo_sectors.png
+
+ level                                    family  application
+techn_field                                                 
+Transport                                  56.0         51.4
+Electrical machinery, apparatus, energy    27.5         32.6
+IT methods for management                   3.7          3.2
+Control                                     2.2          2.2
+Measurement                                 2.1          2.4
+Handling                                    1.5          1.4
+Civil engineering                           1.4          1.2
+Computer technology                         1.4          1.2
+Other                                       4.3          4.4
+Total                                     100.0        100.0
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/wipo_field_shares.csv
+
+         applications (%)
+office                  
+CN                  32.9
+US                  16.7
+WO                   9.8
+EP                   8.3
+JP                   7.8
+DE                   7.6
+KR                   7.5
+CA                   1.2
+FR                   1.1
+GB                   0.8
+AU                   0.8
+TW                   0.7
+ES                   0.7
+BR                   0.5
+MX                   0.4
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/office_shares_top15.csv
+
+Share of the sector's applications filed at the IP5: 73.2%
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/office_shares.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/06_filing_offices_over_time.png
+
+ level    family          application         
+role  applicant inventor   applicant inventor
+ctry                                         
+DE         20.8     22.2        20.4     21.6
+KR         20.2     14.3        14.5     10.4
+JP         18.3     19.0        19.7     20.2
+US         17.8     19.0        20.0     20.6
+CN          7.5      8.2         6.6      6.9
+FR          3.8      4.2         4.6      4.9
+GB          1.4      1.7         1.8      2.1
+CH          1.3      0.9         1.6      1.1
+Other       9.0     10.5        10.9     12.2
+Total     100.0    100.0       100.0    100.0
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/country_shares.csv
+
+23,689 of 54,274 sector families (43.6%) have no applicant country
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/first_filing_office_shares.csv
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/08_first_filing_office.png
+table saved:  /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/country_shares_imputed.csv
+23,688 families without an applicant country take the country of their first filing office
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step1/07_applicant_countries_over_time.png
+Step 1 done. Outputs in /home/jovyan/IM-26_PW_Group_09_code/outputs/step1
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/08_concentration_annual.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/10_participation.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/11_inactivity_3y.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/12_subfield_growth.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/13_specialization_rta.png
+figure saved: /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/16_additional_field_comparison.png
+Step 2: competition mapped; 12 firms to score in Steps 3-4 (client included).
+Current outputs are listed in step2_run_manifest.json; PEST runs next unless explicitly skipped.
+Local IEA evidence saved in /home/jovyan/IM-26_PW_Group_09_code/outputs/step2/pest
+Political evidence: verified EU snapshot
+IEA market block: adoption/infrastructure proxies; survey evidence is integrated next.
+/opt/conda/lib/python3.12/site-packages/openpyxl/styles/stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+Integrated PEST: financing, electricity prices and social time series saved locally.
+Exception ignored in: <function PatstatClient.__del__ at 0x7d85820d28e0>
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.12/site-packages/epo/tipdata/patstat/client.py", line 176, in __del__
+  File "/opt/conda/lib/python3.12/site-packages/epo/tipdata/patstat/client.py", line 173, in close_session
+  File "/opt/conda/lib/python3.12/site-packages/sqlalchemy/orm/scoping.py", line 261, in remove
+  File "/opt/conda/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2521, in close
+  File "/opt/conda/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2585, in _close_impl
+AttributeError: 'NoneType' object has no attribute 'ACTIVE'

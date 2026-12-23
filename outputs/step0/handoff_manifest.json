@@ -1,0 +1,12 @@
+{
+  "metadata_sha256": "a10b662c67b5ab70f2f6dddb50bc08b442dfaa7ee86d0ef9bbc51edef0f88307",
+  "environment": "PROD",
+  "python": "3.12.11 | packaged by conda-forge | (main, Jun  4 2025, 14:45:31) [GCC 13.3.0]",
+  "source_sha256": {
+    "config/sector.yaml": "86326fb5d6c803660fc3a46b0215ad68b91bd35f37a979987dae1ab8ba1123f3",
+    "src/harmonise.py": "65597f1f4a1c74b1db177c2cff6c68a0924978378a237f3e86db5f7a10ae002c",
+    "src/patstat_queries.py": "85e2ae3bdc3acd1256c93eb2f039e697f6848275ad7a51b989865795dd88997f",
+    "src/settings.py": "2c30370875fb042edf497776bae000e8eeefd48636308abf6ae052cd07cc453d"
+  },
+  "applicants_sha256": "226700140522ef5de5bdca7889068a82d1e660c1b4d38819148c8517f53f813f"
+}

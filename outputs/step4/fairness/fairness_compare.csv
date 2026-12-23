@@ -1,0 +1,13 @@
+firm,present_score,newest_families,future_score_official,future_score_alternative,rank_official,rank_alternative,rank_change,group_official,group_alternative,cn_share_of_newest_pct
+HYUNDAI MOTOR,84.65,296,118.04,118.06,1,1,0,Leader,Leader,1.35
+TOYOTA MOTOR,84.87,526,109.62,104.58,2,5,-3,client,client,0.0
+FORD MOTOR,72.49,150,108.42,113.13,3,2,1,Visionary,Visionary,0.0
+CATL,71.8,171,108.26,98.85,4,8,-4,Visionary,Niche player,39.18
+STATE GRID (CN),66.75,672,106.07,110.54,5,3,2,Visionary,Visionary,99.7
+CHINA SOUTHERN POWER GRID,59.73,149,105.64,108.26,6,4,2,Visionary,Visionary,99.33
+GEELY,65.74,190,99.18,102.94,7,6,1,Niche player,Visionary,68.95
+HUAWEI,83.01,146,96.23,99.02,8,7,1,Challenger,Challenger,80.82
+HONDA MOTOR,74.48,179,94.18,90.61,9,9,0,Challenger,Challenger,4.47
+AULTON,76.61,329,87.17,87.89,10,10,0,Challenger,Challenger,95.44
+VOLKSWAGEN GROUP,75.19,263,87.02,85.28,11,11,0,Challenger,Challenger,1.14
+MERCEDES-BENZ GROUP,59.26,136,80.17,80.84,12,12,0,Niche player,Niche player,11.03

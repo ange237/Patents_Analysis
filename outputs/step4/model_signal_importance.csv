@@ -1,0 +1,15 @@
+signal,plain_name,drop_in_average_precision
+family_size_pub,countries at first publication,0.0246
+n_inventors,inventors in the team,0.0176
+n_subclasses,technologies covered (subclasses),0.0132
+n_applicants,co-applicants,0.0064
+n_groups,technologies covered (groups),0.0048
+pct_pub,international (PCT) filing,0.0036
+hot_subfield,in fast-growing subfields,0.003
+originality,originality (varied prior art),0.0017
+academic,university or public lab,0.0015
+backward_pat,prior patents cited,0.0014
+young_subfield,in a young subfield,0.0
+new_pair,new technology combination,-0.0
+new_pair_far,new combination of distant fields,-0.0
+backward_npl,scientific papers cited,-0.0001

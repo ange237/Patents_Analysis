@@ -1,0 +1,4 @@
+name_version,rows_with_name (%),distinct_names,top10_share (%)
+person_name,100.0,22038,10.0
+psn_name,100.0,20208,12.4
+han_name,100.0,21538,9.6

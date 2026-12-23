@@ -1,0 +1,13 @@
+firm,ours,equal,size first,impact first,without volume,without influence,without success,without globalization,"ours, mean method","strict: 5-year citations, raw grant share","influence: 5-year citations, CPC subclass x year",influence: same priority year only (no office correction),influence without firm self-citations,success: same priority year and office,client left out of the ranking,no small-portfolio adjustment,reference pool: all 266 companies with >= 10 families
+TOYOTA MOTOR,1,1,1,3,3,1,1,2,1,1,1,1,1,5,,3,2
+HYUNDAI MOTOR,2,2,2,2,2,2,2,1,2,3,4,4,2,3,1,2,3
+HUAWEI,3,3,4,1,1,6,4,3,4,2,2,2,3,1,2,1,1
+AULTON,4,5,7,4,4,7,6,4,6,4,5,6,5,2,3,5,5
+VOLKSWAGEN GROUP,5,4,3,6,8,3,3,5,3,6,8,8,7,4,5,6,8
+HONDA MOTOR,6,6,6,7,5,4,7,8,5,5,6,5,6,7,4,7,4
+FORD MOTOR,7,7,5,8,7,5,5,10,7,8,3,3,8,8,6,8,9
+CATL,8,8,9,5,6,8,9,7,8,7,7,7,4,6,7,4,6
+STATE GRID (CN),9,9,8,9,10,9,8,6,9,10,10,10,10,9,8,9,10
+GEELY,10,10,10,10,9,10,10,9,10,9,9,9,9,10,9,10,7
+CHINA SOUTHERN POWER GRID,11,12,12,11,11,12,12,11,11,11,11,12,11,11,11,12,11
+MERCEDES-BENZ GROUP,12,11,11,12,12,11,11,12,12,12,12,11,12,12,10,11,12

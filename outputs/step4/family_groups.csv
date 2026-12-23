@@ -1,0 +1,5 @@
+role,first,last,families,outcome_known,winners_pct
+history,2000,2007,1030,1.0,17.087
+train,2008,2015,10540,1.0,17.163
+test,2016,2020,25979,1.0,17.487
+newest,2021,2022,16725,0.0,

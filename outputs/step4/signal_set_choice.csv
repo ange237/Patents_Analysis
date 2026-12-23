@@ -1,0 +1,3 @@
+signal_set,signals,best_method_on_validation,validation_average_precision,validation_roc_auc,used
+base,14,Boosted trees,0.2874,0.646,True
+with applicant signals,17,Boosted trees,0.2902,0.653,False

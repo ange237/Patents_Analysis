@@ -1,0 +1,17 @@
+,spearman_with_ours
+equal,0.986013986013986
+size first,0.9230769230769231
+impact first,0.9300699300699301
+without volume,0.916083916083916
+without influence,0.8881118881118881
+without success,0.9370629370629371
+without globalization,0.9090909090909091
+"ours, mean method",0.965034965034965
+"strict: 5-year citations, raw grant share",0.9720279720279721
+"influence: 5-year citations, CPC subclass x year",0.8811188811188813
+influence: same priority year only (no office correction),0.8601398601398602
+influence without firm self-citations,0.9160839160839163
+success: same priority year and office,0.8881118881118882
+client left out of the ranking,0.9818181818181818
+no small-portfolio adjustment,0.8951048951048951
+reference pool: all 266 companies with >= 10 families,0.8671328671328673
